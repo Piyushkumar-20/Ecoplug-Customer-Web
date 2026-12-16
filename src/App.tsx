@@ -3,7 +3,7 @@ import { UserRound, X } from 'lucide-react';
 import BottomNavigation from '@/components/layout/BottomNavigation';
 import DesktopSidebar from '@/components/layout/DesktopSidebar';
 import MobileHeader from '@/components/layout/MobileHeader';
-
+import SearchField from '@/components/shared/SearchField';
 function App() {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
@@ -28,10 +28,10 @@ function App() {
         <BottomNavigation />
 
         <main className="mx-auto max-w-7xl px-6 py-10">
-          <h1 className="text-2xl font-bold tracking-tight">Welcome to EcoPlug</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Your EV charging experience, all in one place.
-          </p>
+          <SearchField
+            placeholder="Search station or location"
+            onFilterClick={() => { }}
+          />
         </main>
       </div>
 
