@@ -1737,7 +1737,7 @@
 @media (max-width: 1023px) {
   .ecoplug-app-shell--map {
     min-height: calc(
-      100vh - var(--ecoplug-bottom-nav-height) - env(safe-area-inset-bottom)
+      100dvh - var(--ecoplug-bottom-nav-height) - env(safe-area-inset-bottom)
     );
   }
 }
