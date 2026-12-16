@@ -1,29 +1,29 @@
-import mapsIcon from '@/assets/bottom-nav-maps.svg';
-import walletIcon from '@/assets/bottom-nav-wallet.svg';
-import tripsIcon from '@/assets/bottom-nav-trips.svg';
-import supportIcon from '@/assets/bottom-nav-support.svg';
+import { Headset, Map, Route, Wallet } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 
-const navigationItems = [
-  { label: 'Maps', href: '/maps', icon: mapsIcon, iconNodeId: '2836:114835' },
-  { label: 'Wallet', href: '/wallet', icon: walletIcon, iconNodeId: '2836:114840' },
-  { label: 'Trips', href: '/trips', icon: tripsIcon, iconNodeId: '2836:114845' },
-  { label: 'Support', href: '/support', icon: supportIcon, iconNodeId: '2836:114852' },
+type NavigationItem = {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+};
+
+const navigationItems: NavigationItem[] = [
+  { label: 'Maps', href: '/maps', icon: Map },
+  { label: 'Wallet', href: '/wallet', icon: Wallet },
+  { label: 'Trips', href: '/trips', icon: Route },
+  { label: 'Support', href: '/support', icon: Headset },
 ];
 
 export default function BottomNavigation() {
   const currentPath = window.location.pathname;
 
   return (
-    <nav
-      className="ecoplug-bottom-nav"
-      aria-label="Primary navigation"
-      data-node-id="2836:114832"
-    >
-      {navigationItems.map(({ label, href, icon, iconNodeId }) => {
+    <nav className="ecoplug-bottom-nav" aria-label="Primary navigation">
+      {navigationItems.map(({ label, href, icon: Icon }) => {
         const isActive =
           currentPath === href ||
           currentPath.startsWith(`${href}/`) ||
-          (label === 'Maps' && currentPath === '/');
+          (label === 'Maps' && (currentPath === '/' || currentPath === '/maps'));
 
         return (
           <a
@@ -32,14 +32,8 @@ export default function BottomNavigation() {
             href={href}
             aria-current={isActive ? 'page' : undefined}
           >
-            <span className="ecoplug-bottom-nav__icon-area">
-              <img
-                className="ecoplug-bottom-nav__icon"
-                src={icon}
-                alt=""
-                aria-hidden="true"
-                data-node-id={iconNodeId}
-              />
+            <span className="ecoplug-bottom-nav__icon-area" aria-hidden="true">
+              <Icon className="ecoplug-bottom-nav__icon" size={22} strokeWidth={1.8} />
             </span>
             <span className="ecoplug-bottom-nav__label">{label}</span>
           </a>

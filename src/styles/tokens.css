@@ -122,7 +122,7 @@
      4/6/8/10/12/16/24 = 1/1.5/2/2.5/3/4/6, so no spacing override is needed. */
   --ep-header-height: 4rem;       /* [F] 64px mobile header */
   --ep-bottom-nav-height: 4.5rem; /* [F] 72px mobile bottom nav */
-  --ep-sidebar-width: 16rem;      /* [I] desktop sidebar */
+  --ep-sidebar-width: 15rem;      /* [F] 240px desktop sidebar */
 
   /* ---------- Radius ---------- */
   --ep-radius-base: 0.75rem;      /* [I] extract exact value from Figma, see docs */

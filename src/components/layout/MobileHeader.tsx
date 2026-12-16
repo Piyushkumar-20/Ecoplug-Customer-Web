@@ -16,7 +16,6 @@ export default function Header({
 }: HeaderProps) {
   return (
     <header
-      data-node-id="2964:117537"
       className={`ecoplug-header ${className}`.trim()}
     >
       <a className="ecoplug-header__brand" href="/" aria-label="EcoPlug home">
@@ -35,7 +34,6 @@ export default function Header({
           className="ecoplug-header__icon-button"
           aria-label={hasUnreadNotifications ? 'Notifications, unread' : 'Notifications'}
           onClick={onNotificationsClick}
-          data-node-id="2964:117545"
         >
           <Bell aria-hidden="true" size={22} strokeWidth={1.8} />
           {hasUnreadNotifications && <span className="ecoplug-header__notification-dot" />}
@@ -46,7 +44,6 @@ export default function Header({
           className="ecoplug-header__profile-button"
           aria-label="Profile"
           onClick={onProfileClick}
-          data-node-id="2964:117549"
         >
           <span className="ecoplug-header__avatar">
             <UserRound aria-hidden="true" size={19} strokeWidth={1.9} />

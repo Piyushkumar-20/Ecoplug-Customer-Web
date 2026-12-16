@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { UserRound, X } from 'lucide-react';
 import BottomNavigation from '@/components/layout/BottomNavigation';
+import DesktopSidebar from '@/components/layout/DesktopSidebar';
 import MobileHeader from '@/components/layout/MobileHeader';
 
 function App() {
@@ -8,27 +9,31 @@ function App() {
   const [showProfile, setShowProfile] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <MobileHeader
-        hasUnreadNotifications
-        onNotificationsClick={() => {
-          setShowProfile(false);
-          setShowNotifications((open) => !open);
-        }}
-        onProfileClick={() => {
-          setShowNotifications(false);
-          setShowProfile(true);
-        }}
-      />
+    <div className="ecoplug-app-shell min-h-screen bg-background text-foreground">
+      <DesktopSidebar />
 
-      <BottomNavigation />
+      <div className="ecoplug-app-content">
+        <MobileHeader
+          hasUnreadNotifications
+          onNotificationsClick={() => {
+            setShowProfile(false);
+            setShowNotifications((open) => !open);
+          }}
+          onProfileClick={() => {
+            setShowNotifications(false);
+            setShowProfile(true);
+          }}
+        />
 
-      <main className="mx-auto max-w-7xl px-6 py-10">
-        <h1 className="text-2xl font-bold tracking-tight">Welcome to EcoPlug</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Your EV charging experience, all in one place.
-        </p>
-      </main>
+        <BottomNavigation />
+
+        <main className="mx-auto max-w-7xl px-6 py-10">
+          <h1 className="text-2xl font-bold tracking-tight">Welcome to EcoPlug</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Your EV charging experience, all in one place.
+          </p>
+        </main>
+      </div>
 
       {showNotifications && (
         <>
