@@ -3,8 +3,6 @@ import { UserRound, X } from "lucide-react";
 import BottomNavigation from "@/components/layout/BottomNavigation";
 import DesktopSidebar from "@/components/layout/DesktopSidebar";
 import MobileHeader from "@/components/layout/MobileHeader";
-import { ErrorState } from "@/components/feedback/ErrorState";
-import SearchField from "@/components/shared/SearchField";
 import ChargingMap from "@/pages/ChargingMap";
 
 function App() {
@@ -29,21 +27,7 @@ function App() {
         />
 
         <ChargingMap />
-
-        <main className="mx-auto max-w-7xl px-6 py-10">
-          <SearchField
-            placeholder="Search station or location"
-            onFilterClick={() => { }}
-          />
-          <ErrorState
-            variant="page"
-            title="Unable to load stations"
-            description="Check your connection and try again."
-            actionLabel="Try again"
-            onRetry={() => window.location.reload()}
-          />
-        </main>
-
+          
         <BottomNavigation />
       </div>
 
