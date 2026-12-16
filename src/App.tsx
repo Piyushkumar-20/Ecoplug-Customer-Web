@@ -1,20 +1,11 @@
-<<<<<<< HEAD
-import { useState } from 'react';
-import { UserRound, X } from 'lucide-react';
-import BottomNavigation from '@/components/layout/BottomNavigation';
-import DesktopSidebar from '@/components/layout/DesktopSidebar';
-import MobileHeader from '@/components/layout/MobileHeader';
-import SearchField from '@/components/shared/SearchField';
-import { ErrorState } from '@/components/feedback/ErrorState';
-=======
 import { useState } from "react";
 import { UserRound, X } from "lucide-react";
 import BottomNavigation from "@/components/layout/BottomNavigation";
 import DesktopSidebar from "@/components/layout/DesktopSidebar";
 import MobileHeader from "@/components/layout/MobileHeader";
+import SearchField from "@/components/shared/SearchField";
+import { ErrorState } from "@/components/feedback/ErrorState";
 import ChargingMap from "@/pages/ChargingMap";
->>>>>>> b50c395bb7218ab221c5071de7e94ad7b861e851
-
 function App() {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
@@ -38,23 +29,21 @@ function App() {
 
         <ChargingMap />
 
-<<<<<<< HEAD
         <main className="mx-auto max-w-7xl px-6 py-10">
           <SearchField
             placeholder="Search station or location"
             onFilterClick={() => { }}
           />
-<ErrorState
-  variant="page"
-  title="Unable to load stations"
-  description="Check your connection and try again."
-  actionLabel="Try again"
-  onRetry={() => window.location.reload()}
-/>
+          <ErrorState
+            variant="page"
+            title="Unable to load stations"
+            description="Check your connection and try again."
+            actionLabel="Try again"
+            onRetry={() => window.location.reload()}
+          />
         </main>
-=======
+
         <BottomNavigation />
->>>>>>> b50c395bb7218ab221c5071de7e94ad7b861e851
       </div>
 
       {showNotifications && (
