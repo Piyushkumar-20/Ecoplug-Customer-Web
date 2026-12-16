@@ -7,7 +7,6 @@ type HeaderProps = {
   className?: string;
 };
 
-/** EcoPlug customer application header, based on Figma node 2964:117537. */
 export default function Header({
   onNotificationsClick,
   onProfileClick,
