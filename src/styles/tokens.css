@@ -1,0 +1,228 @@
+/* ==========================================================================
+   EcoPlug design tokens: SINGLE SOURCE OF TRUTH
+   --------------------------------------------------------------------------
+   Layer 1  Brand primitives   --ep-brand-*      (never flip with theme)
+   Layer 2  Semantic tokens    --ep-*            (flip in .dark)
+   Layer 3  shadcn + Tailwind  mapped in src/index.css (never put values there)
+
+   Status legend:
+   [F] confirmed from Figma variables / approved EcoPlug screens
+   [I] inferred, not found in Figma, needs design sign-off
+   [P] dark-mode proposal, no Figma source exists
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Layer 1: brand primitives ---------- */
+  --ep-brand-primary: #1f4e8c;        /* [F] approved palette */
+  --ep-brand-primary-dark: #172b4d;   /* [F] navy, text + chip labels in Figma */
+  --ep-brand-primary-light: #1a8af2;  /* [F] approved palette */
+  --ep-brand-secondary: #e9b94d;      /* [F] amber, selected chips / presets */
+  --ep-brand-secondary-bright: #fbbf24; /* [F] Figma "amber/dark" */
+
+  /* ---------- Layer 2: semantic colour, LIGHT ---------- */
+
+  /* Backgrounds */
+  --ep-bg-app: #fffefa;               /* [F] warm white app background */
+  --ep-bg-card: #ffffff;              /* [F] color/surface */
+  --ep-bg-surface-secondary: #f8fafc; /* [F] Figma bg/light */
+  --ep-bg-muted: #f1f4f8;             /* [I] */
+  --ep-bg-input: #ffffff;             /* [F] OTP digit surfaces are #fff */
+  --ep-bg-nav: #ffffff;               /* [I] */
+  --ep-bg-overlay: rgb(23 43 77 / 0.5); /* [I] dialog / sheet scrim */
+
+  /* Text */
+  --ep-text-primary: #172b4d;         /* [F] */
+  --ep-text-secondary: #536273;       /* [F] */
+  --ep-text-muted: #6b7788;           /* [I] placeholders, captions */
+  --ep-text-disabled: #a3adba;        /* [I] */
+  --ep-text-inverse: #ffffff;         /* [F] */
+
+  /* Borders */
+  --ep-border: #e6e9ee;               /* [F] */
+  --ep-border-strong: #cbd2db;        /* [I] input borders, dividers on hover */
+  --ep-focus-ring: #1a8af2;           /* [I] */
+
+  /* Actions */
+  --ep-action-primary: var(--ep-brand-primary);
+  --ep-action-primary-fg: #ffffff;
+  --ep-action-primary-hover: color-mix(in srgb, var(--ep-action-primary) 88%, black);
+  --ep-action-secondary: var(--ep-brand-secondary);
+  --ep-action-secondary-fg: var(--ep-brand-primary-dark);
+  --ep-action-secondary-hover: color-mix(in srgb, var(--ep-action-secondary) 88%, black);
+  --ep-primary-soft: #e6eef8;         /* [I] selected rows, active nav bg, ghost hover */
+
+  /* Status */
+  --ep-success: #247b68;              /* [F] */
+  --ep-success-soft: #d8f1e8;         /* [F] mint */
+  --ep-warning: #9a6a0a;              /* [I] AA text on warning-soft */
+  --ep-warning-soft: #fbf1d6;         /* [I] */
+  --ep-error: #b4443c;                /* [I] muted red, never neon */
+  --ep-error-soft: #fbe9e7;           /* [I] */
+  --ep-info: #1f4e8c;                 /* [I] */
+  --ep-info-soft: #e3effc;            /* [I] */
+
+  /* Charger/session statuses: each state has a complete semantic triplet.
+     Available + Charging are directly sampled from Figma node 3036:119442
+     and node 3036:118660. Busy/Faulted/Offline/Stopped are proposals until
+     their exact Figma status components are inspected. */
+  --ep-status-available-bg: #d8f1e8;      /* [F] */
+  --ep-status-available-fg: #247b68;      /* [F] */
+  --ep-status-available-border: #b8e5d5;  /* [I] */
+
+  --ep-status-charging-bg: #d8f1e8;       /* [F] Charging badge in Figma */
+  --ep-status-charging-fg: #247b68;       /* [F] Charging badge in Figma */
+  --ep-status-charging-border: #b8e5d5;   /* [I] */
+
+  --ep-status-busy-bg: #fbf1d6;           /* [I] */
+  --ep-status-busy-fg: #805600;           /* [I] */
+  --ep-status-busy-border: #e9b94d;       /* [I] */
+
+  --ep-status-faulted-bg: #fbe9e7;        /* [I] */
+  --ep-status-faulted-fg: #a83b34;        /* [I] */
+  --ep-status-faulted-border: #edc1bd;    /* [I] */
+
+  --ep-status-offline-bg: #f1f4f8;        /* [I] */
+  --ep-status-offline-fg: #536273;        /* [I] */
+  --ep-status-offline-border: #d8dee7;    /* [I] */
+
+  /* Figma's Stopped session badge is neutral, not the same as Offline. */
+  --ep-status-stopped-bg: #f4f1e8;        /* [F] */
+  --ep-status-stopped-fg: #536273;        /* [F] */
+  --ep-status-stopped-border: #e6e9ee;    /* [I] */
+
+  /* Charts (shadcn --chart-1..5 map to these) */
+  --ep-chart-1: var(--ep-brand-primary);
+  --ep-chart-2: var(--ep-brand-primary-light);
+  --ep-chart-3: var(--ep-brand-secondary);
+  --ep-chart-4: var(--ep-success);
+  --ep-chart-5: var(--ep-text-secondary);
+
+  /* ---------- Typography ---------- */
+  --ep-font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;   /* [F] Inter */
+  --ep-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* [I] */
+
+  --ep-text-xs: 0.75rem;     --ep-leading-xs: 1.0625rem;   /* [F] Small 12/17 */
+  --ep-text-sm: 0.875rem;    --ep-leading-sm: 1.25rem;     /* [F] Body/Label 14/20 */
+  --ep-text-base: 1rem;      --ep-leading-base: 1.5rem;    /* [I] */
+  --ep-text-lg: 1.125rem;    --ep-leading-lg: 1.625rem;    /* [I] */
+  --ep-text-xl: 1.25rem;     --ep-leading-xl: 1.8125rem;   /* [F] Section 20/29 */
+  --ep-text-2xl: 1.5rem;     --ep-leading-2xl: 2rem;       /* [F] Compact heading 24/32 */
+  --ep-text-3xl: 1.875rem;   --ep-leading-3xl: 2.25rem;    /* [I] */
+
+  --ep-weight-regular: 400;  /* [F] */
+  --ep-weight-medium: 500;   /* [F] */
+  --ep-weight-semibold: 600; /* [F] */
+  --ep-weight-bold: 700;     /* [I] */
+
+  /* ---------- Layout ---------- */
+  /* Spacing: Tailwind's --spacing (0.25rem) already matches the Figma scale
+     4/6/8/10/12/16/24 = 1/1.5/2/2.5/3/4/6, so no spacing override is needed. */
+  --ep-header-height: 4rem;       /* [F] 64px mobile header */
+  --ep-bottom-nav-height: 4.5rem; /* [F] 72px mobile bottom nav */
+  --ep-sidebar-width: 16rem;      /* [I] desktop sidebar */
+
+  /* ---------- Radius ---------- */
+  --ep-radius-base: 0.75rem;      /* [I] extract exact value from Figma, see docs */
+
+  /* ---------- Shadows ---------- */
+  --ep-shadow-xs: 0 1px 2px rgb(15 23 38 / 0.04);                    /* [I] */
+  --ep-shadow-sm: 0 2px 6px rgb(15 23 38 / 0.035);                   /* [F] Surface elevation */
+  --ep-shadow-md: 0 4px 12px rgb(15 23 38 / 0.06);                   /* [I] */
+  --ep-shadow-lg: 0 12px 28px rgb(15 23 38 / 0.1);                   /* [I] */
+  --ep-shadow-sheet: 0 -8px 32px rgb(15 23 38 / 0.14);               /* [I] bottom sheets */
+
+  /* ---------- Motion ---------- */
+  --ep-duration-fast: 120ms;      /* [I] */
+  --ep-duration-base: 200ms;      /* [I] */
+  --ep-duration-slow: 320ms;      /* [I] */
+  --ep-ease-standard: cubic-bezier(0.2, 0, 0, 1);   /* [I] */
+
+  /* ---------- Z-index (use with z-(--ep-z-dialog)) ---------- */
+  --ep-z-base: 0;
+  --ep-z-sticky: 20;
+  --ep-z-nav: 40;        /* header, sidebar, bottom nav */
+  --ep-z-dropdown: 50;
+  --ep-z-overlay: 60;    /* scrim for dialogs / sheets */
+  --ep-z-sheet: 65;
+  --ep-z-dialog: 70;
+  --ep-z-toast: 80;
+}
+
+/* ==========================================================================
+   DARK THEME: [P] every value below is a PROPOSAL (no dark Figma exists).
+   Same brand hues, lighter blues for contrast, tinted (not black) surfaces.
+   ========================================================================== */
+.dark {
+  color-scheme: dark;
+
+  --ep-bg-app: #0b1220;               /* [P] Figma has color/bg #0B1220, usage unconfirmed */
+  --ep-bg-card: #121b2e;
+  --ep-bg-surface-secondary: #172338;
+  --ep-bg-muted: #1b2840;
+  --ep-bg-input: #121b2e;
+  --ep-bg-nav: #0f1729;
+  --ep-bg-overlay: rgb(5 9 18 / 0.7);
+
+  --ep-text-primary: #f1f5f9;
+  --ep-text-secondary: #a9b6c6;
+  --ep-text-muted: #8190a6;
+  --ep-text-disabled: #55637a;
+  --ep-text-inverse: #172b4d;
+
+  --ep-border: #26344d;
+  --ep-border-strong: #384866;
+  --ep-focus-ring: #4da3f5;
+
+  --ep-action-primary: #4da3f5;       /* lighter blue: white-on-#1F4E8C is too dark on navy */
+  --ep-action-primary-fg: #0b1220;
+  --ep-action-primary-hover: color-mix(in srgb, var(--ep-action-primary) 88%, white);
+  --ep-action-secondary: var(--ep-brand-secondary-bright);
+  --ep-action-secondary-fg: #172b4d;
+  --ep-action-secondary-hover: color-mix(in srgb, var(--ep-action-secondary) 88%, white);
+  --ep-primary-soft: #16294a;
+
+  --ep-success: #3fb59a;
+  --ep-success-soft: #12332c;
+  --ep-warning: #fbbf24;
+  --ep-warning-soft: #3a2e10;
+  --ep-error: #f0877e;
+  --ep-error-soft: #3d1b19;
+  --ep-info: #5ab0f7;
+  --ep-info-soft: #112a47;
+
+  --ep-status-available-bg: #12332c;      /* [P] */
+  --ep-status-available-fg: #8de0c8;      /* [P] */
+  --ep-status-available-border: #246452;  /* [P] */
+
+  --ep-status-charging-bg: #12332c;       /* [P] preserve Figma green identity */
+  --ep-status-charging-fg: #8de0c8;       /* [P] */
+  --ep-status-charging-border: #246452;   /* [P] */
+
+  --ep-status-busy-bg: #3a2e10;           /* [P] */
+  --ep-status-busy-fg: #ffd66b;           /* [P] */
+  --ep-status-busy-border: #72551a;       /* [P] */
+
+  --ep-status-faulted-bg: #3d1b19;        /* [P] */
+  --ep-status-faulted-fg: #ffaaa1;        /* [P] */
+  --ep-status-faulted-border: #71332f;    /* [P] */
+
+  --ep-status-offline-bg: #202b3d;        /* [P] */
+  --ep-status-offline-fg: #c0cad8;        /* [P] */
+  --ep-status-offline-border: #384866;    /* [P] */
+
+  --ep-status-stopped-bg: #292b30;        /* [P] */
+  --ep-status-stopped-fg: #c0cad8;        /* [P] */
+  --ep-status-stopped-border: #414653;    /* [P] */
+
+  --ep-chart-1: #4da3f5;
+  --ep-chart-2: #7cc0fa;
+
+  --ep-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.3);
+  --ep-shadow-sm: 0 2px 6px rgb(0 0 0 / 0.3);
+  --ep-shadow-md: 0 4px 12px rgb(0 0 0 / 0.4);
+  --ep-shadow-lg: 0 12px 28px rgb(0 0 0 / 0.5);
+  --ep-shadow-sheet: 0 -8px 32px rgb(0 0 0 / 0.55);
+}
