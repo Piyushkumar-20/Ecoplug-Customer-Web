@@ -4,6 +4,8 @@ import BottomNavigation from '@/components/layout/BottomNavigation';
 import DesktopSidebar from '@/components/layout/DesktopSidebar';
 import MobileHeader from '@/components/layout/MobileHeader';
 import SearchField from '@/components/shared/SearchField';
+import { ErrorState } from '@/components/feedback/ErrorState';
+
 function App() {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
@@ -32,6 +34,13 @@ function App() {
             placeholder="Search station or location"
             onFilterClick={() => { }}
           />
+<ErrorState
+  variant="page"
+  title="Unable to load stations"
+  description="Check your connection and try again."
+  actionLabel="Try again"
+  onRetry={() => window.location.reload()}
+/>
         </main>
       </div>
 
