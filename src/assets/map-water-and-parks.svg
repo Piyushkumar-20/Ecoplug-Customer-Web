@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="390" height="690" viewBox="0 0 390 690" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Water and parks">
+<path id="Lake east" d="M298 182C344 170 380 208 372 262C366 300 342 316 312 302C284 290 262 268 268 232C271 208 278 188 298 182Z" fill="#8BC9E8"/>
+<path id="Lake west" d="M18 318C40 300 70 314 66 346C62 376 32 392 16 370C6 356 6 330 18 318Z" fill="#8BC9E8"/>
+<path id="Park south" d="M284 362C316 354 348.667 358.667 382 376V452C347.333 466.667 314.667 463.333 284 442V362Z" fill="#F5D88C"/>
+<path id="Park centre" d="M106 232H168V268H106V232Z" fill="#F5D88C"/>
+</g>
+</svg>

@@ -262,7 +262,7 @@
 }
 
 :root {
-  --ecoplug-bottom-nav-height: 60px;
+  --ecoplug-bottom-nav-height: 58px;
   --ecoplug-bottom-nav-background: #ffffff;
   --ecoplug-bottom-nav-border: #e7e9e8;
   --ecoplug-bottom-nav-active: #e9b94d;
@@ -339,12 +339,14 @@
   body {
     padding-bottom: calc(var(--ecoplug-bottom-nav-height) + env(safe-area-inset-bottom));
   }
+
 }
 
 @media (min-width: 1024px) {
   .ecoplug-bottom-nav {
     display: none;
   }
+
 }
 
 .ecoplug-app-shell {
@@ -799,5 +801,943 @@
 
   .ecoplug-app-content {
     margin-inline-start: var(--ep-sidebar-width);
+  }
+}
+
+:root {
+  --ecoplug-map-background: #eaf4f8;
+  --ecoplug-map-block-warm: #f8f3e7;
+  --ecoplug-map-block-cool: #e3f0f6;
+  --ecoplug-map-border: #e8e2d6;
+  --ecoplug-map-muted: #617080;
+  --ecoplug-map-selected-label: #172f5c;
+  --ecoplug-map-price: var(--ep-brand-primary-light);
+  --ecoplug-map-progress: #3c9bcb;
+  --ecoplug-map-progress-muted: #d5dee5;
+  --ecoplug-map-connector-bg: #e7f1f7;
+  --ecoplug-map-connector-border: #d7e3e8;
+  --ecoplug-map-connector-muted: #5e6b78;
+  --ecoplug-map-current-bg: #e2eef6;
+  --ecoplug-map-current-fg: #28536e;
+  --ecoplug-map-unavailable-bg: #fdf0d5;
+  --ecoplug-map-unavailable-fg: #8a5a12;
+  --ecoplug-map-bookmark-bg: #fff8e8;
+  --ecoplug-map-card-shadow: 0 4px 7px rgb(61 51 41 / 16%);
+}
+
+.ecoplug-map-screen {
+  --ecoplug-map-header-height: 64px;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: calc(
+    100dvh - var(--ecoplug-map-header-height) -
+      var(--ecoplug-bottom-nav-height) - env(safe-area-inset-bottom)
+  );
+  min-height: 480px;
+  overflow: hidden;
+  background: var(--ecoplug-map-background);
+  color: var(--ep-text-primary);
+  font-family: var(--font-sans, var(--ep-font-sans));
+}
+
+.ecoplug-map-canvas {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ecoplug-map-background);
+}
+
+.ecoplug-map-blocks,
+.ecoplug-map-water,
+.ecoplug-map-roads,
+.ecoplug-map-area-labels,
+.ecoplug-map-markers {
+  position: absolute;
+  top: 0;
+  height: calc(100% + 2px);
+}
+
+.ecoplug-map-blocks,
+.ecoplug-map-area-labels,
+.ecoplug-map-markers {
+  left: 0;
+  width: 100%;
+}
+
+.ecoplug-map-blocks {
+  z-index: 1;
+}
+
+.ecoplug-map-block {
+  position: absolute;
+  display: block;
+}
+
+.ecoplug-map-block--one {
+  top: 19.13%;
+  left: 2.05%;
+  width: 18.97%;
+  height: 10.44%;
+  background: var(--ecoplug-map-block-warm);
+}
+
+.ecoplug-map-block--two {
+  top: 18.55%;
+  left: 25.64%;
+  width: 17.44%;
+  height: 12.18%;
+  background: var(--ecoplug-map-block-cool);
+}
+
+.ecoplug-map-block--three {
+  top: 48.99%;
+  left: 48.72%;
+  width: 17.95%;
+  height: 8.99%;
+  background: var(--ecoplug-map-block-warm);
+}
+
+.ecoplug-map-block--four {
+  top: 32.75%;
+  left: 2.05%;
+  width: 16.92%;
+  height: 6.96%;
+  background: var(--ecoplug-map-block-cool);
+}
+
+.ecoplug-map-block--five {
+  top: 46.09%;
+  left: 26.67%;
+  width: 15.9%;
+  height: 9.57%;
+  background: var(--ecoplug-map-block-warm);
+}
+
+.ecoplug-map-block--six {
+  top: 59.71%;
+  left: 50.26%;
+  width: 16.92%;
+  height: 8.99%;
+  background: var(--ecoplug-map-block-cool);
+}
+
+.ecoplug-map-block--seven {
+  top: 61.16%;
+  left: 3.08%;
+  width: 19.49%;
+  height: 8.12%;
+  background: var(--ecoplug-map-block-warm);
+}
+
+.ecoplug-map-block--eight {
+  top: 17.68%;
+  left: 73.33%;
+  width: 24.62%;
+  height: 4.35%;
+  background: var(--ecoplug-map-block-cool);
+}
+
+.ecoplug-map-block--nine {
+  top: 61.16%;
+  left: 27.18%;
+  width: 15.9%;
+  height: 8.41%;
+  background: var(--ecoplug-map-block-warm);
+}
+
+.ecoplug-map-block--ten {
+  top: 73.04%;
+  left: 2.56%;
+  width: 38.46%;
+  height: 11.59%;
+  background: var(--ecoplug-map-block-cool);
+}
+
+.ecoplug-map-water {
+  z-index: 2;
+  left: 0;
+  width: 100%;
+  object-fit: fill;
+}
+
+.ecoplug-map-roads {
+  z-index: 3;
+  left: -1.77%;
+  width: 104.41%;
+  object-fit: fill;
+}
+
+.ecoplug-map-area-labels {
+  z-index: 4;
+  color: var(--ep-brand-primary-dark);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  line-height: normal;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.ecoplug-map-area-label {
+  position: absolute;
+  display: block;
+}
+
+.ecoplug-map-area-label--whitefield {
+  top: 23.19%;
+  left: 73.33%;
+}
+
+.ecoplug-map-area-label--itpl {
+  top: 19.42%;
+  left: 26.15%;
+}
+
+.ecoplug-map-area-label--brookefield {
+  top: 41.01%;
+  left: 3.08%;
+}
+
+.ecoplug-map-area-label--kundalahalli {
+  top: 56.23%;
+  left: 41.03%;
+}
+
+.ecoplug-map-area-label--lake {
+  top: 48.41%;
+  left: 74.62%;
+}
+
+.ecoplug-map-markers {
+  z-index: 5;
+}
+
+.ecoplug-map-marker {
+  position: absolute;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ecoplug-map-marker:focus-visible {
+  border-radius: 50%;
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: 1px;
+}
+
+.ecoplug-map-marker img {
+  display: block;
+  width: 36.5px;
+  height: 40.25px;
+  flex: none;
+}
+
+.ecoplug-map-marker[aria-pressed='true'] img {
+  opacity: 0;
+}
+
+.ecoplug-map-marker--itpl {
+  top: calc(19.71% - 2px);
+  left: calc(48.46% - 4px);
+}
+
+.ecoplug-map-marker--brookefield {
+  top: calc(51.59% - 2px);
+  left: calc(12.31% - 4px);
+}
+
+.ecoplug-map-marker--whitefield {
+  top: calc(33.04% - 2px);
+  left: calc(78.97% - 4px);
+}
+
+.ecoplug-map-status-marker {
+  position: absolute;
+  display: block;
+}
+
+.ecoplug-map-status-marker img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ecoplug-map-status-marker--in-use {
+  top: 26.23%;
+  left: 16.15%;
+  width: 38px;
+  height: 38px;
+}
+
+.ecoplug-map-status-marker--offline {
+  top: 52.9%;
+  left: 84.1%;
+  width: 34px;
+  height: 34px;
+}
+
+.ecoplug-map-selection {
+  position: absolute;
+  z-index: 6;
+  top: -1.594%;
+  left: -1.538%;
+  width: 100%;
+  height: calc(100% + 2px);
+  pointer-events: none;
+}
+
+.ecoplug-map-selection--whitefield {
+  top: -43px;
+  left: 36.154%;
+}
+
+.ecoplug-map-selection--itpl {
+  top: -135px;
+  left: 5.641%;
+}
+
+.ecoplug-map-selection--brookefield {
+  top: 85px;
+  left: -30.513%;
+}
+
+.ecoplug-map-selection__halo-outer,
+.ecoplug-map-selection__halo-inner,
+.ecoplug-map-selection__shadow,
+.ecoplug-map-selection__pin-body,
+.ecoplug-map-selection__pin-center,
+.ecoplug-map-selection__pin-bolt {
+  position: absolute;
+  display: block;
+  flex: none;
+}
+
+.ecoplug-map-selection__halo-outer {
+  top: 43.623%;
+  left: 36.923%;
+  width: 92px;
+  height: 34px;
+}
+
+.ecoplug-map-selection__halo-inner {
+  top: 44.638%;
+  left: 41.538%;
+  width: 56px;
+  height: 20px;
+}
+
+.ecoplug-map-selection__shadow {
+  top: 45.507%;
+  left: 45.385%;
+  width: 26px;
+  height: 8px;
+}
+
+.ecoplug-map-selection__pin-body {
+  top: 36.812%;
+  left: 42.051%;
+  width: 55px;
+  height: 68.1352px;
+}
+
+.ecoplug-map-selection__pin-center {
+  top: 37.971%;
+  left: 44.103%;
+  width: 36px;
+  height: 36px;
+}
+
+.ecoplug-map-selection__pin-bolt {
+  top: 38.841%;
+  left: 47.179%;
+  width: 14px;
+  height: 25px;
+}
+
+.ecoplug-map-selection__label {
+  position: absolute;
+  top: 32.029%;
+  left: 32.564%;
+  display: flex;
+  width: max-content;
+  min-width: 126px;
+  max-width: min(180px, calc(100vw - 32px));
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--ecoplug-map-selected-label);
+  padding: 0 10px;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecoplug-map-search {
+  position: absolute;
+  z-index: 15;
+  top: 8px;
+  right: 10px;
+  left: 14px;
+}
+
+.ecoplug-map-search__field {
+  width: 100%;
+  max-width: none;
+}
+
+.ecoplug-map-filter-menu {
+  position: absolute;
+  z-index: 50;
+  top: 50px;
+  left: 0;
+  width: min(260px, 100%);
+  border: 1px solid var(--ecoplug-map-border);
+  border-radius: 16px;
+  background: var(--ep-bg-app);
+  padding: 8px;
+  box-shadow: var(--ecoplug-map-card-shadow);
+}
+
+.ecoplug-map-filter-menu__option {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  padding: 9px 12px;
+  color: var(--ep-text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ecoplug-map-filter-menu__option:hover,
+.ecoplug-map-filter-menu__option.is-active {
+  background: var(--ecoplug-map-current-bg);
+  color: var(--ep-brand-primary-dark);
+}
+
+.ecoplug-map-filter-menu__option:focus-visible {
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: 1px;
+}
+
+.ecoplug-map-carousel {
+  position: absolute;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 242px;
+  overflow: hidden;
+}
+
+.ecoplug-map-carousel__viewport {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  left: 0;
+  height: 232px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-padding-left: 20px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ecoplug-map-carousel__viewport::-webkit-scrollbar,
+.ecoplug-station-card__connectors::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.ecoplug-map-carousel__track {
+  display: flex;
+  width: max-content;
+  gap: 8px;
+  padding: 0 20px;
+}
+
+.ecoplug-map-empty {
+  position: absolute;
+  top: 4px;
+  left: 20px;
+  display: flex;
+  width: min(350px, calc(100% - 40px));
+  height: 120px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 1px dashed var(--ep-border-strong);
+  border-radius: 22px;
+  background: var(--ep-bg-app);
+  color: var(--ecoplug-map-muted);
+  font-size: 13px;
+}
+
+.ecoplug-map-carousel-controls {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% - 278px);
+  right: 0;
+  left: 0;
+  display: flex;
+  height: 32px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.ecoplug-map-carousel-control {
+  position: relative;
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ecoplug-map-border);
+  border-radius: 16px;
+  background: var(--ep-bg-app);
+  color: var(--ep-text-secondary);
+  padding: 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.ecoplug-map-carousel-control::before {
+  position: absolute;
+  inset: -6px;
+  content: "";
+}
+
+.ecoplug-map-carousel-control:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ecoplug-map-carousel-control:focus-visible {
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: 2px;
+}
+
+.ecoplug-map-pagination {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% - 274px);
+  left: 50%;
+  display: flex;
+  width: 72px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ecoplug-map-pagination__dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 999px;
+  background: #d5dee5;
+}
+
+.ecoplug-map-pagination__dot.is-active {
+  width: 16px;
+  border-radius: 3px;
+  background: var(--ecoplug-map-selected-label);
+}
+
+.ecoplug-station-card {
+  position: relative;
+  width: min(350px, calc(100vw - 40px));
+  height: 232px;
+  flex: none;
+  scroll-snap-align: start;
+  overflow: hidden;
+  border: 1px solid var(--ecoplug-map-border);
+  border-radius: 22px;
+  background: var(--ep-bg-app);
+  box-shadow: var(--ecoplug-map-card-shadow);
+}
+
+.ecoplug-station-card__select {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ecoplug-station-card__select:focus-visible {
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: -3px;
+}
+
+.ecoplug-station-card__title-row {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  left: 11px;
+  display: flex;
+  height: 44px;
+  align-items: center;
+  padding-right: 52px;
+}
+
+.ecoplug-station-card__details {
+  min-width: 0;
+}
+
+.ecoplug-station-card__title {
+  overflow: hidden;
+  margin: 0;
+  color: var(--ep-text-primary);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecoplug-station-card__subtitle {
+  overflow: hidden;
+  margin: 0;
+  color: var(--ecoplug-map-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecoplug-station-card__bookmark {
+  position: absolute;
+  z-index: 2;
+  top: 11px;
+  right: 11px;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ecoplug-map-bookmark-bg);
+  color: var(--ep-brand-primary);
+  padding: 0;
+  cursor: pointer;
+}
+
+.ecoplug-station-card__bookmark:focus-visible {
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: 2px;
+}
+
+.ecoplug-station-card__price-row {
+  position: absolute;
+  top: 65px;
+  right: 11px;
+  left: 11px;
+  display: flex;
+  height: 48px;
+  align-items: center;
+  gap: 14px;
+}
+
+.ecoplug-station-card__price {
+  display: flex;
+  width: 94px;
+  height: 48px;
+  flex: 0 0 94px;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0;
+  border-radius: 14px;
+  background: var(--ecoplug-map-price);
+  padding: 0 5px;
+  box-sizing: border-box;
+  color: var(--ep-text-inverse);
+  white-space: nowrap;
+}
+
+.ecoplug-station-card__price strong {
+  align-self: center;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ecoplug-station-card__price > span {
+  align-self: center;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ecoplug-station-card__availability {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ecoplug-station-card__availability-copy {
+  overflow: hidden;
+  color: var(--ep-text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecoplug-station-card__progress {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  gap: 4px;
+}
+
+.ecoplug-station-card__progress-segment {
+  min-width: 0;
+  height: 8px;
+  flex: 1 1 0;
+  border-radius: 3px;
+  background: var(--ecoplug-map-progress-muted);
+}
+
+.ecoplug-station-card__progress-segment.is-available {
+  background: var(--ecoplug-map-progress);
+}
+
+.ecoplug-station-card__connector-heading {
+  position: absolute;
+  top: 125px;
+  left: 11px;
+  overflow: hidden;
+  max-width: calc(100% - 22px);
+  margin: 0;
+  color: var(--ep-text-primary);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecoplug-station-card__connectors {
+  position: absolute;
+  top: 149px;
+  right: 11px;
+  left: 11px;
+  display: flex;
+  height: 72px;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ecoplug-connector-card {
+  display: flex;
+  width: 159px;
+  height: 72px;
+  flex: 0 0 159px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  overflow: hidden;
+  border: 1px solid var(--ecoplug-map-connector-border);
+  border-radius: 16px;
+  background: var(--ep-bg-app);
+  padding: 6px 8px;
+}
+
+.ecoplug-connector-card:only-child {
+  width: 100%;
+  flex-basis: 100%;
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.ecoplug-connector-card__info {
+  display: flex;
+  min-width: 0;
+  height: 34px;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.ecoplug-connector-card__icon {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--ecoplug-map-connector-bg);
+  color: var(--ep-brand-primary-dark);
+}
+
+.ecoplug-connector-card__name-power {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.ecoplug-connector-card__name,
+.ecoplug-connector-card__power {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecoplug-connector-card__name {
+  color: var(--ep-text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+.ecoplug-connector-card__power {
+  color: var(--ecoplug-map-connector-muted);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 15px;
+}
+
+.ecoplug-connector-card__current {
+  flex: none;
+  border-radius: 5px;
+  background: var(--ecoplug-map-current-bg);
+  padding: 1px 6px;
+  color: var(--ecoplug-map-current-fg);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 14px;
+}
+
+.ecoplug-connector-card__status {
+  display: flex;
+  width: 100%;
+  height: 19px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.ecoplug-connector-card__status.is-available {
+  background: var(--ep-status-available-bg);
+  color: var(--ep-status-available-fg);
+}
+
+.ecoplug-connector-card__status.is-unavailable {
+  background: var(--ecoplug-map-unavailable-bg);
+  color: var(--ecoplug-map-unavailable-fg);
+}
+
+.ecoplug-connector-card__status-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 480px) {
+  .ecoplug-map-screen {
+    --ecoplug-map-header-height: 54px;
+  }
+}
+
+@media (max-width: 360px) {
+  .ecoplug-station-card__price {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .ecoplug-station-card__price-row {
+    gap: 9px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ecoplug-map-screen {
+    height: 100dvh;
+    min-height: 600px;
+  }
+
+  .ecoplug-map-search {
+    top: 24px;
+    right: auto;
+    left: 24px;
+    width: min(366px, calc(100% - 48px));
+  }
+
+  .ecoplug-map-carousel {
+    right: auto;
+    bottom: 24px;
+    left: 24px;
+    width: min(390px, calc(100% - 48px));
+  }
+
+  .ecoplug-map-carousel-controls {
+    top: auto;
+    bottom: 266px;
+    left: 24px;
+    width: min(390px, calc(100% - 48px));
+  }
+
+  .ecoplug-map-pagination {
+    top: auto;
+    bottom: 273px;
+    left: 219px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .ecoplug-app-shell--map {
+    min-height: calc(
+      100vh - var(--ecoplug-bottom-nav-height) - env(safe-area-inset-bottom)
+    );
   }
 }
