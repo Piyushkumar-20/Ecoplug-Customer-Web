@@ -1,13 +1,23 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
 import BottomNavigation from "@/components/layout/BottomNavigation";
 import DesktopSidebar from "@/components/layout/DesktopSidebar";
 import MobileHeader from "@/components/layout/MobileHeader";
 import ChargingMap from "@/pages/ChargingMap";
+import Wallet from "@/pages/Wallet";
+import ProfileSettingsPage from "@/pages/profile&setting";
 
 function App() {
   const [showNotifications, setShowNotifications] = useState(false);
-  const [showProfile, setShowProfile] = useState(false);
+  const currentPath = window.location.pathname;
+  const page =
+    currentPath === "/wallet" ? (
+      <Wallet />
+    ) : ["/account", "/profile", "/settings"].includes(currentPath) ? (
+      <ProfileSettingsPage />
+    ) : (
+      <ChargingMap />
+    );
 
   return (
     <div className="ecoplug-app-shell ecoplug-app-shell--map min-h-screen bg-background text-foreground">
@@ -17,21 +27,20 @@ function App() {
         <MobileHeader
           hasUnreadNotifications
           onNotificationsClick={() => {
-            setShowProfile(false);
             setShowNotifications((open) => !open);
           }}
           onProfileClick={() => {
             setShowNotifications(false);
-            setShowProfile(true);
+            window.location.assign("/account");
           }}
         />
 
-        <ChargingMap />
+        {page}
           
         <BottomNavigation />
       </div>
 
-      {page === "map" && showNotifications && (
+      {showNotifications && (
         <>
           <button
             className="fixed inset-0 z-30 cursor-default"

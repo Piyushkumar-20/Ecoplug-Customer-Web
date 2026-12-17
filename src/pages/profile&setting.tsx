@@ -19,8 +19,6 @@ import {
   Zap,
 } from "lucide-react";
 
-import BottomNavigation from "@/components/layout/BottomNavigation";
-import MobileHeader from "@/components/layout/MobileHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -544,12 +542,14 @@ function ProfileContent({
         <PreferenceRow
           icon="zap"
           title="Instant Charging"
+          description="Prefer to start a session immediately."
           checked={chargingPreferences.instant}
           onCheckedChange={() => onTogglePreference("instant")}
         />
         <PreferenceRow
           icon="auto"
           title="Auto Charge"
+          description="Prefer charging to start automatically."
           checked={chargingPreferences.auto}
           onCheckedChange={() => onTogglePreference("auto")}
         />
@@ -1098,7 +1098,6 @@ function ProfileSettingsPage({
 
   return (
     <div className="min-h-screen bg-[var(--ep-bg-app)] text-[var(--ep-text-primary)]">
-      <MobileHeader hasUnreadNotifications />
       <main className="mx-auto w-full max-w-[390px] px-4 pb-8 pt-4 sm:px-5">
         {showProfileHeader && (
           <>
@@ -1207,7 +1206,6 @@ function ProfileSettingsPage({
           </>
         )}
       </main>
-      <BottomNavigation />
     </div>
   );
 }

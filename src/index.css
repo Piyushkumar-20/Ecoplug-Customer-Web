@@ -1677,7 +1677,7 @@
 .wallet-balance-card__secure svg {
   flex-shrink: 0;
 }
-.wallet-balance-card__icon {
+.wallet-balance-card .wallet-balance-card__icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1689,11 +1689,11 @@
 }
 
 .wallet-balance-card__icon img {
-  display:block;
+  display: block;
   width: 28px;
   height: 28px;
   object-fit: contain;
-  margin:auto;
+  margin: 0;
   filter: sepia(1) saturate(4) hue-rotate(355deg) brightness(1.08);
 }
 

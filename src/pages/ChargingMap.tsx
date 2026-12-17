@@ -1,11 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, LocateFixed, Minus, Plus } from "lucide-react";
-import mapAvailableStation from "@/assets/map-station-available.svg";
-import mapInUseStation from "@/assets/map-station-in-use.svg";
-import mapOfflineStation from "@/assets/map-station-offline.svg";
-import mapPinBolt from "@/assets/map-station-pin-bolt.svg";
-import mapPinBody from "@/assets/map-station-pin-body.svg";
-import mapPinCenter from "@/assets/map-station-pin-center.svg";
 import SearchField from "@/components/shared/SearchField";
 import StationCard from "@/components/shared/StationCard";
 import type { ChargingStation as Station } from "@/data/mockStations";
@@ -22,11 +16,6 @@ const mapConfigError = !googleMapsApiKey
 
 type Filter = "All Stations" | "Available" | "Fast Charging";
 const filterOptions: Filter[] = ["All Stations", "Available", "Fast Charging"];
-const markerIcons = {
-  Available: mapAvailableStation,
-  "In Use": mapInUseStation,
-  Offline: mapOfflineStation,
-};
 
 function hasCoordinates(
   station: Station,
@@ -50,31 +39,10 @@ function createMarkerContent(station: Station, isSelected: boolean) {
 
   if (!isSelected) {
     const icon = document.createElement("img");
-    icon.src = markerIcons[station.availability];
+    icon.src = station.availability === "Available" ? "/map-station-available.svg" : "/map-station-offline.svg";
     icon.alt = "";
     marker.append(icon);
-    return marker;
   }
-
-  const label = document.createElement("span");
-  label.className = "ecoplug-google-marker__label";
-  label.textContent = station.name;
-  marker.append(label);
-
-  const pin = document.createElement("span");
-  pin.className = "ecoplug-google-marker__pin";
-  [
-    ["ecoplug-google-marker__pin-body", mapPinBody],
-    ["ecoplug-google-marker__pin-center", mapPinCenter],
-    ["ecoplug-google-marker__pin-bolt", mapPinBolt],
-  ].forEach(([className, source]) => {
-    const image = document.createElement("img");
-    image.className = className;
-    image.src = source;
-    image.alt = "";
-    pin.append(image);
-  });
-  marker.append(pin);
   return marker;
 }
 
@@ -91,6 +59,7 @@ export default function ChargingMap() {
   const [bookmarkedStationIds, setBookmarkedStationIds] = useState<Set<string>>(
     () => new Set(),
   );
+
   const carouselRef = useRef<HTMLDivElement>(null);
   const carouselTrackRef = useRef<HTMLDivElement>(null);
   const mapElementRef = useRef<HTMLDivElement>(null);
