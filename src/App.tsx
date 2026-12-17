@@ -2,6 +2,8 @@ import { useState } from "react";
 import { X } from "lucide-react";
 import BottomNavigation from "@/components/layout/BottomNavigation";
 import DesktopSidebar from "@/components/layout/DesktopSidebar";
+
+
 import MobileHeader from "@/components/layout/MobileHeader";
 import ChargingMap from "@/pages/ChargingMap";
 import Wallet from "@/pages/Wallet";
