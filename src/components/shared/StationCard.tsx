@@ -1,30 +1,8 @@
 import { Bookmark, PlugZap } from 'lucide-react';
-
-export type ConnectorStatus = 'Available' | 'Unavailable';
-
-export type StationConnector = {
-  id: string;
-  type: string;
-  power: number;
-  current: 'AC' | 'DC';
-  status: ConnectorStatus;
-};
-
-export type StationMapMarker = 'featured' | 'whitefield' | 'itpl' | 'brookefield';
-
-export type Station = {
-  id: string;
-  name: string;
-  area: string;
-  distance: string;
-  hours: string;
-  pricePerKwh: number;
-  mapMarker: StationMapMarker;
-  connectors: StationConnector[];
-};
+import type { ChargingStation } from '@/data/mockStations';
 
 type StationCardProps = {
-  station: Station;
+  station: ChargingStation;
   isBookmarked: boolean;
   isSelected: boolean;
   onBookmarkToggle: () => void;
@@ -39,12 +17,18 @@ export default function StationCard({
   onSelect,
 }: StationCardProps) {
   const availableCount = station.connectors.filter(
-    (connector) => connector.status === 'Available',
+    (connector) => connector.availability === 'Available',
   ).length;
   const availabilityText =
     station.connectors.length === 1
       ? 'connector available'
       : 'connectors available';
+  const connectorLayout =
+    station.connectors.length === 1
+      ? 'is-single'
+      : station.connectors.length === 2
+        ? 'is-pair'
+        : 'is-scrollable';
 
   return (
     <article className="ecoplug-station-card">
@@ -58,7 +42,7 @@ export default function StationCard({
           <div className="ecoplug-station-card__details">
             <h2 className="ecoplug-station-card__title">{station.name}</h2>
             <p className="ecoplug-station-card__subtitle">
-              {station.area} · {station.distance} · {station.hours}
+              {station.area} · {station.distance} · {station.openingHours}
             </p>
           </div>
         </div>
@@ -81,7 +65,7 @@ export default function StationCard({
                 <span
                   key={connector.id}
                   className={`ecoplug-station-card__progress-segment${
-                    connector.status === 'Available' ? ' is-available' : ''
+                    connector.availability === 'Available' ? ' is-available' : ''
                   }`}
                 />
               ))}
@@ -92,26 +76,34 @@ export default function StationCard({
         <h3 className="ecoplug-station-card__connector-heading">
           Connector types ({station.connectors.length})
         </h3>
-        <div className="ecoplug-station-card__connectors">
+        <div
+          className={`ecoplug-station-card__connectors ${connectorLayout}`}
+        >
           {station.connectors.map((connector) => (
             <div className="ecoplug-connector-card" key={connector.id}>
               <div className="ecoplug-connector-card__info">
                 <span className="ecoplug-connector-card__icon" aria-hidden="true">
-                  <PlugZap size={22} strokeWidth={1.8} />
+                  <PlugZap size={18} strokeWidth={1.8} />
                 </span>
                 <span className="ecoplug-connector-card__name-power">
-                  <span className="ecoplug-connector-card__name">{connector.type}</span>
+                  <span className="ecoplug-connector-card__name">
+                    {connector.connectorType}
+                  </span>
                   <span className="ecoplug-connector-card__power">{connector.power} kW</span>
                 </span>
-                <span className="ecoplug-connector-card__current">{connector.current}</span>
+                <span className="ecoplug-connector-card__current">
+                  {connector.currentType}
+                </span>
               </div>
               <span
                 className={`ecoplug-connector-card__status${
-                  connector.status === 'Available' ? ' is-available' : ' is-unavailable'
+                  connector.availability === 'Available'
+                    ? ' is-available'
+                    : ' is-unavailable'
                 }`}
               >
                 <span className="ecoplug-connector-card__status-dot" aria-hidden="true" />
-                {connector.status}
+                {connector.availability}
               </span>
             </div>
           ))}
@@ -127,7 +119,7 @@ export default function StationCard({
         aria-pressed={isBookmarked}
         onClick={onBookmarkToggle}
       >
-        <Bookmark aria-hidden="true" size={19} strokeWidth={1.8} />
+        <Bookmark aria-hidden="true" size={17} strokeWidth={1.8} />
       </button>
     </article>
   );
