@@ -11,17 +11,29 @@ import {
   Info,
   MapPin,
   Navigation,
+  Pencil,
   Plus,
   RefreshCw,
   Search,
   SlidersHorizontal,
+  Star,
+  Trash2,
   WalletCards,
   Zap,
 } from "lucide-react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Toaster } from "@/components/ui/sonner";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
+import BottomNavigation from "@/components/layout/BottomNavigation";
 
 type SettingsView =
   | "profile"
@@ -42,6 +54,14 @@ type Vehicle = {
   year: string;
   battery: string;
   connector: string;
+};
+
+type PersonalDetails = {
+  fullName: string;
+  dateOfBirth: string;
+  gender: string;
+  email: string;
+  mobile: string;
 };
 
 type Station = {
@@ -76,6 +96,14 @@ const initialVehicles: Vehicle[] = [
     connector: "Not added",
   },
 ];
+
+const initialPersonalDetails: PersonalDetails = {
+  fullName: "Anjali",
+  dateOfBirth: "",
+  gender: "",
+  email: "anjali@example.com",
+  mobile: "",
+};
 
 const stations: Station[] = [
   {
@@ -194,16 +222,21 @@ function SectionCard({
 function Metric({
   value,
   label,
-  emphasized = false,
+  selected,
+  onSelect,
 }: {
   value: string;
   label: string;
-  emphasized?: boolean;
+  selected: boolean;
+  onSelect: () => void;
 }) {
   return (
-    <div
-      className={`min-w-0 flex-1 rounded-xl border p-2 ${
-        emphasized
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onSelect}
+      className={`min-w-0 flex-1 rounded-xl border p-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ep-focus-ring)] ${
+        selected
           ? "border-[var(--ep-action-secondary)] bg-[var(--ep-warning-soft)]"
           : "border-[var(--ep-border)] bg-[var(--ep-bg-card)]"
       }`}
@@ -214,13 +247,13 @@ function Metric({
       <p className="mt-0.5 text-[length:var(--ep-text-xs)] leading-3 text-[var(--ep-text-secondary)]">
         {label}
       </p>
-    </div>
+    </button>
   );
 }
 
 function VehicleIllustration() {
   return (
-    <div className="flex h-16 items-center justify-center rounded-lg bg-[var(--ep-info-soft)] text-[var(--ep-brand-primary)]">
+    <div className="flex h-24 items-center justify-center rounded-lg bg-[var(--ep-info-soft)] text-[var(--ep-brand-primary)]">
       <img
         src="/assets/profile-vehicle.png"
         alt=""
@@ -234,49 +267,181 @@ function VehicleCard({
   vehicle,
   featured,
   onSelect,
+  onEdit,
 }: {
   vehicle: Vehicle;
   featured?: boolean;
   onSelect: () => void;
+  onEdit: () => void;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onSelect}
-      className={`w-full rounded-xl border bg-[var(--ep-bg-card)] p-2 text-left shadow-[var(--ep-shadow-sm)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ep-focus-ring)] ${
+    <article
+      className={`relative w-full overflow-hidden rounded-xl border bg-[var(--ep-bg-card)] shadow-[var(--ep-shadow-sm)] ${
         featured
           ? "border-[var(--ep-action-secondary)]"
           : "border-[var(--ep-border)]"
       }`}
     >
-      <div className="relative">
+      <button
+        type="button"
+        onClick={onEdit}
+        aria-label={`Edit ${vehicle.make} ${vehicle.model}`}
+        className="w-full p-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ep-focus-ring)]"
+      >
         <VehicleIllustration />
-        <span className="absolute right-2 top-2 flex size-6 items-center justify-center rounded-full bg-[var(--ep-bg-card)] text-[var(--ep-text-secondary)]">
-          <ChevronRight aria-hidden="true" className="size-4" />
-        </span>
-      </div>
-      <div className="mt-2 flex items-center justify-between gap-2">
-        <div>
-          <p className="text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
-            {vehicle.make}
-          </p>
-          <p className="text-[length:var(--ep-text-xs)] leading-4 font-semibold text-[var(--ep-text-primary)]">
-            {vehicle.model}
-          </p>
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
+              {vehicle.make}
+            </p>
+            <p className="text-[length:var(--ep-text-base)] leading-6 font-semibold text-[var(--ep-text-primary)]">
+              {vehicle.model}
+            </p>
+          </div>
+          <span className="shrink-0 rounded-lg border border-[var(--ep-border-strong)] px-2.5 py-1.5 text-[length:var(--ep-text-sm)] font-medium text-[var(--ep-text-primary)]">
+            {vehicle.registration}
+          </span>
         </div>
-        <span className="rounded-md border border-[var(--ep-border-strong)] px-2 py-1 text-[length:var(--ep-text-xs)] font-medium text-[var(--ep-text-primary)]">
-          {vehicle.registration}
-        </span>
-      </div>
-      <div className="mt-2 grid grid-cols-3 gap-2 border-t border-[var(--ep-border)] pt-2">
-        <VehicleFact label="Model year" value={vehicle.year} />
-        <VehicleFact
-          label="Battery"
-          value={`${vehicle.battery} kWh`}
-        />
-        <VehicleFact label="Connector" value={vehicle.connector} />
-      </div>
-    </button>
+        <div className="mt-3 grid grid-cols-3 gap-2 border-t border-[var(--ep-border)] pt-3">
+          <VehicleFact label="Model year" value={vehicle.year} />
+          <VehicleFact label="Battery" value={`${vehicle.battery} kWh`} />
+          <VehicleFact label="Connector" value={vehicle.connector} />
+        </div>
+      </button>
+      <button
+        type="button"
+        aria-label={`More actions for ${vehicle.make} ${vehicle.model}`}
+        onClick={onSelect}
+        className="absolute right-4 top-4 flex size-7 items-center justify-center rounded-full border border-[var(--ep-border)] bg-[var(--ep-bg-card)] text-[var(--ep-text-secondary)] shadow-[var(--ep-shadow-xs)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ep-focus-ring)]"
+      >
+        <ChevronRight aria-hidden="true" className="size-4" />
+      </button>
+    </article>
+  );
+}
+
+function VehicleActionSheet({
+  vehicle,
+  isDefault,
+  onClose,
+  onSetDefault,
+  onEdit,
+  onRemove,
+}: {
+  vehicle?: Vehicle;
+  isDefault: boolean;
+  onClose: () => void;
+  onSetDefault: () => void;
+  onEdit: () => void;
+  onRemove: () => void;
+}) {
+  return (
+    <Sheet
+      open={Boolean(vehicle)}
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <SheetContent
+        side="bottom"
+        showCloseButton={false}
+        blurOverlay={false}
+        className="mx-auto max-h-[85dvh] w-full max-w-[390px] gap-0 overflow-y-auto rounded-t-2xl border-[var(--ep-border)] bg-[var(--ep-bg-card)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-[var(--ep-text-primary)]"
+      >
+        {vehicle && (
+          <>
+            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-[var(--ep-border-strong)]" />
+            <SheetTitle className="sr-only">Vehicle actions</SheetTitle>
+            <SheetDescription className="sr-only">
+              Details and actions for {vehicle.make} {vehicle.model}.
+            </SheetDescription>
+            <div className="flex items-center gap-3 border-b border-[var(--ep-border)] pb-4">
+              <div className="flex size-[52px] shrink-0 items-center justify-center rounded-xl bg-[var(--ep-bg-surface-secondary)] text-[var(--ep-brand-primary)]">
+                <CarFront aria-hidden="true" className="size-6" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-[length:var(--ep-text-base)] leading-5 font-semibold text-[var(--ep-text-primary)]">
+                  {vehicle.make} {vehicle.model}
+                </h2>
+                <p className="mt-1 inline-flex rounded-md border border-[var(--ep-border-strong)] px-2 py-0.5 text-[length:var(--ep-text-sm)] font-medium text-[var(--ep-text-primary)]">
+                  {vehicle.registration}
+                </p>
+              </div>
+            </div>
+            <div className="divide-y divide-[var(--ep-border)]">
+              <label className="flex min-h-[72px] w-full cursor-pointer items-center gap-3 py-3 text-left">
+                <input
+                  type="radio"
+                  name="default-vehicle"
+                  checked={isDefault}
+                  onChange={onSetDefault}
+                  aria-label="Set as Default Vehicle"
+                  className="peer sr-only"
+                />
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ep-warning-soft)] text-[var(--ep-action-secondary)]">
+                  <Star aria-hidden="true" className="size-5 fill-current" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[length:var(--ep-text-sm)] font-semibold text-[var(--ep-text-primary)]">
+                    Set as Default Vehicle
+                  </span>
+                  <span className="block text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
+                    Make this your primary vehicle
+                  </span>
+                </span>
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full border-2 border-[var(--ep-border-strong)] peer-checked:border-[var(--ep-action-secondary)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--ep-focus-ring)]">
+                  {isDefault && (
+                    <span className="size-3 rounded-full bg-[var(--ep-action-secondary)]" />
+                  )}
+                </span>
+              </label>
+              <button
+                type="button"
+                onClick={onEdit}
+                className="flex min-h-[72px] w-full items-center gap-3 py-3 text-left"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ep-info-soft)] text-[var(--ep-brand-primary)]">
+                  <Pencil aria-hidden="true" className="size-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[length:var(--ep-text-sm)] font-semibold text-[var(--ep-text-primary)]">
+                    Edit Vehicle
+                  </span>
+                  <span className="block text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
+                    Update vehicle details
+                  </span>
+                </span>
+                <ChevronRight
+                  aria-hidden="true"
+                  className="size-5 shrink-0 text-[var(--ep-text-secondary)]"
+                />
+              </button>
+              <button
+                type="button"
+                onClick={onRemove}
+                className="flex min-h-[72px] w-full items-center gap-3 py-3 text-left"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ep-error-soft)] text-[var(--ep-error)]">
+                  <Trash2 aria-hidden="true" className="size-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[length:var(--ep-text-sm)] font-semibold text-[var(--ep-error)]">
+                    Remove Vehicle
+                  </span>
+                  <span className="block text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
+                    Permanently delete this vehicle
+                  </span>
+                </span>
+                <ChevronRight
+                  aria-hidden="true"
+                  className="size-5 shrink-0 text-[var(--ep-error)]"
+                />
+              </button>
+            </div>
+          </>
+        )}
+      </SheetContent>
+    </Sheet>
   );
 }
 
@@ -291,22 +456,143 @@ function VehicleFact({ label, value }: { label: string; value: string }) {
   );
 }
 
-function DetailRow({
-  label,
-  value,
+const detailInputClass =
+  "h-8 rounded-none border-x-0 border-t-0 border-b border-[var(--ep-border)] bg-transparent px-0 text-[length:var(--ep-text-sm)] text-[var(--ep-text-primary)] shadow-none placeholder:text-[var(--ep-text-muted)] focus-visible:border-[var(--ep-focus-ring)] focus-visible:ring-0 read-only:cursor-default read-only:opacity-100 disabled:opacity-100";
+
+function PersonalDetailsSection({
+  details,
+  draft,
+  isEditing,
+  onCancel,
+  onSave,
+  onInvalid,
+  onChange,
 }: {
-  label: string;
-  value: string;
+  details: PersonalDetails;
+  draft: PersonalDetails;
+  isEditing: boolean;
+  onCancel: () => void;
+  onSave: (event: FormEvent<HTMLFormElement>) => void;
+  onInvalid: (event: FormEvent<HTMLFormElement>) => void;
+  onChange: (field: keyof PersonalDetails, value: string) => void;
 }) {
   return (
-    <div className="border-b border-[var(--ep-border)] py-2 last:border-b-0">
-      <dt className="text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
-        {label}
-      </dt>
-      <dd className="mt-0.5 text-[length:var(--ep-text-sm)] leading-5 font-medium text-[var(--ep-text-primary)]">
-        {value}
-      </dd>
-    </div>
+    <form
+      className={`${cardClass} p-3`}
+      onSubmit={onSave}
+      onInvalid={onInvalid}
+    >
+      <div className="mb-3 flex items-start justify-between gap-2">
+        <div>
+          <h2 className="text-[length:var(--ep-text-sm)] font-semibold text-[var(--ep-text-primary)]">
+            Personal details
+          </h2>
+          <p className="mt-0.5 text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
+            Your basic profile information.
+          </p>
+        </div>
+        {isEditing && (
+          <div className="flex shrink-0 gap-1">
+            <Button
+              type="submit"
+              className="h-8 px-2 text-[length:var(--ep-text-xs)]"
+            >
+              Save
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={onCancel}
+              className="h-8 px-2 text-[length:var(--ep-text-xs)]"
+            >
+              Cancel
+            </Button>
+          </div>
+        )}
+      </div>
+
+      <div className="grid gap-x-4 sm:grid-cols-2">
+        <label className="min-w-0 border-b border-[var(--ep-border)] py-2">
+          <span className="text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
+            Full name
+          </span>
+          <Input
+            required
+            autoComplete="name"
+            value={isEditing ? draft.fullName : details.fullName}
+            onChange={(event) => onChange("fullName", event.target.value)}
+            readOnly={!isEditing}
+            placeholder="Add your full name"
+            className={detailInputClass}
+          />
+        </label>
+
+        <label className="min-w-0 border-b border-[var(--ep-border)] py-2">
+          <span className="text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
+            Date of birth
+          </span>
+          <Input
+            type="date"
+            autoComplete="bday"
+            value={isEditing ? draft.dateOfBirth : details.dateOfBirth}
+            onChange={(event) => onChange("dateOfBirth", event.target.value)}
+            disabled={!isEditing}
+            className={detailInputClass}
+          />
+        </label>
+
+        <label className="min-w-0 border-b border-[var(--ep-border)] py-2">
+          <span className="text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
+            Gender
+          </span>
+          <select
+            value={isEditing ? draft.gender : details.gender}
+            onChange={(event) => onChange("gender", event.target.value)}
+            disabled={!isEditing}
+            className={`${detailInputClass} w-full`}
+          >
+            <option value="">Not added</option>
+            <option value="Woman">Woman</option>
+            <option value="Man">Man</option>
+            <option value="Non-binary">Non-binary</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+        </label>
+
+        <label className="min-w-0 border-b border-[var(--ep-border)] py-2">
+          <span className="text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
+            Email address
+          </span>
+          <Input
+            type="email"
+            autoComplete="email"
+            required
+            value={isEditing ? draft.email : details.email}
+            onChange={(event) => onChange("email", event.target.value)}
+            readOnly={!isEditing}
+            placeholder="Add your email address"
+            className={detailInputClass}
+          />
+        </label>
+
+        <label className="min-w-0 border-b border-[var(--ep-border)] py-2 sm:border-b-0">
+          <span className="text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
+            Mobile number
+          </span>
+          <Input
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            pattern="[0-9+\(\)\x20\-]{7,20}"
+            value={isEditing ? draft.mobile : details.mobile}
+            onChange={(event) => onChange("mobile", event.target.value)}
+            readOnly={!isEditing}
+            placeholder="Add your mobile number"
+            className={detailInputClass}
+          />
+        </label>
+      </div>
+    </form>
   );
 }
 
@@ -327,33 +613,31 @@ function EmptyState({
 
   return (
     <section
-      className={`${cardClass} flex flex-col items-center px-4 py-5 text-center`}
+      className={`${cardClass} flex flex-col items-center px-5 py-8 text-center`}
     >
-      <span
-        className={`relative flex size-20 items-center justify-center rounded-full ${
-          icon === "vehicle"
-            ? "bg-[var(--ep-info-soft)] text-[var(--ep-brand-primary)]"
-            : "bg-[var(--ep-success-soft)] text-[var(--ep-success)]"
-        }`}
-      >
-        <Icon aria-hidden="true" className="size-10" strokeWidth={1.6} />
-        {icon === "vehicle" && (
-          <Zap
-            aria-hidden="true"
-            className="absolute bottom-1 right-1 size-5 rounded-full bg-[var(--ep-action-secondary)] p-1 text-[var(--ep-brand-primary-dark)]"
+      {icon === "vehicle" ? (
+        <div className="flex h-28 w-full max-w-[220px] items-center justify-center rounded-xl bg-[var(--ep-info-soft)]">
+          <img
+            src="/assets/profile-vehicle.png"
+            alt=""
+            className="h-full w-full object-contain"
           />
-        )}
-      </span>
-      <h2 className="mt-3 text-[length:var(--ep-text-sm)] leading-5 font-semibold text-[var(--ep-text-primary)]">
+        </div>
+      ) : (
+        <span className="flex size-20 items-center justify-center rounded-full bg-[var(--ep-success-soft)] text-[var(--ep-success)]">
+          <Icon aria-hidden="true" className="size-10" strokeWidth={1.6} />
+        </span>
+      )}
+      <h2 className="mt-4 text-[length:var(--ep-text-lg)] leading-6 font-semibold text-[var(--ep-text-primary)]">
         {title}
       </h2>
-      <p className="mt-1 max-w-xs text-[length:var(--ep-text-xs)] leading-4 text-[var(--ep-text-secondary)]">
+      <p className="mt-2 max-w-xs text-[length:var(--ep-text-sm)] leading-5 text-[var(--ep-text-secondary)]">
         {description}
       </p>
       <Button
         type="button"
         onClick={onAction}
-        className={`mt-4 h-9 w-full rounded-lg ${primaryButtonClass}`}
+        className={`mt-5 h-11 w-full rounded-lg ${primaryButtonClass}`}
       >
         <Plus aria-hidden="true" className="size-4" />
         {actionLabel}
@@ -375,21 +659,28 @@ function SubpageHeading({
 
   return (
     <header className="mb-3">
-      <button
-        type="button"
-        onClick={onBack}
-        className="mb-2 inline-flex items-center gap-2 text-[length:var(--ep-text-xs)] leading-4 font-medium text-[var(--ep-text-primary)] hover:text-[var(--ep-brand-primary)]"
-      >
-        <ArrowLeft aria-hidden="true" className="size-4" />
-        {inlineTitle && <span>{title}</span>}
-      </button>
+      <div className="mb-2 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={onBack}
+          aria-label="Go back"
+          className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-[var(--ep-text-primary)] hover:bg-[var(--ep-bg-surface-secondary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ep-focus-ring)]"
+        >
+          <ArrowLeft aria-hidden="true" className="size-5" />
+        </button>
+        {inlineTitle && (
+          <h1 className="text-[length:var(--ep-text-xl)] leading-7 font-semibold text-[var(--ep-text-primary)]">
+            {title}
+          </h1>
+        )}
+      </div>
       {!inlineTitle && (
-        <h1 className="text-[length:var(--ep-text-base)] leading-6 font-semibold text-[var(--ep-text-primary)]">
+        <h1 className="text-[length:var(--ep-text-lg)] leading-6 font-semibold text-[var(--ep-text-primary)]">
           {title}
         </h1>
       )}
       {description && (
-        <p className="mt-1 text-[length:var(--ep-text-xs)] leading-4 text-[var(--ep-text-secondary)]">
+        <p className="mt-1 text-[length:var(--ep-text-sm)] leading-5 text-[var(--ep-text-secondary)]">
           {description}
         </p>
       )}
@@ -505,20 +796,36 @@ function PaymentMethodCard({
 function ProfileContent({
   chargingPreferences,
   onTogglePreference,
+  profileDetails,
+  profileDraft,
+  isEditingProfile,
+  onEditProfile,
+  onCancelProfileEdit,
+  onSaveProfile,
+  onProfileInvalid,
+  onProfileDetailChange,
 }: {
   chargingPreferences: { instant: boolean; auto: boolean };
   onTogglePreference: (preference: "instant" | "auto") => void;
+  profileDetails: PersonalDetails;
+  profileDraft: PersonalDetails;
+  isEditingProfile: boolean;
+  onEditProfile: () => void;
+  onCancelProfileEdit: () => void;
+  onSaveProfile: (event: FormEvent<HTMLFormElement>) => void;
+  onProfileInvalid: (event: FormEvent<HTMLFormElement>) => void;
+  onProfileDetailChange: (field: keyof PersonalDetails, value: string) => void;
 }) {
   return (
     <div className="space-y-2.5">
       <section className={`${cardClass} p-3`}>
         <div className="flex items-center gap-2.5">
           <span className="flex size-9 items-center justify-center rounded-full bg-[var(--ep-info-soft)] text-[length:var(--ep-text-xs)] leading-4 font-semibold text-[var(--ep-brand-primary)]">
-            A
+            {profileDetails.fullName.trim().charAt(0).toUpperCase() || "A"}
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[length:var(--ep-text-sm)] leading-5 font-semibold text-[var(--ep-text-primary)]">
-               Anjali
+               {profileDetails.fullName || "Add your name"}
             </p>
             <p className="text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
               EcoPlug customer account
@@ -528,6 +835,7 @@ function ProfileContent({
         <Button
           type="button"
           variant="outline"
+          onClick={onEditProfile}
           className="mt-2 h-8 w-full border-[var(--ep-border)] bg-[var(--ep-bg-card)] text-[length:var(--ep-text-sm)] text-[var(--ep-text-primary)]"
         >
           <Edit2 aria-hidden="true" className="size-3" />
@@ -555,60 +863,81 @@ function ProfileContent({
         />
       </SectionCard>
 
-      <SectionCard
-        title="Personal details"
-        description="Your basic profile information."
-      >
-        <dl>
-          <DetailRow label="Full name" value="Anjali" />
-          <DetailRow label="Date of birth" value="Not added" />
-          <DetailRow label="Gender" value="Not added" />
-          <DetailRow label="Email address" value="anjali@example.com" />
-          <DetailRow label="Mobile number" value="Not added" />
-        </dl>
-      </SectionCard>
+      <PersonalDetailsSection
+        details={profileDetails}
+        draft={profileDraft}
+        isEditing={isEditingProfile}
+        onCancel={onCancelProfileEdit}
+        onSave={onSaveProfile}
+        onInvalid={onProfileInvalid}
+        onChange={onProfileDetailChange}
+      />
     </div>
   );
 }
+
+
+
+
+
+
+
 
 function ContactMethod({
   title,
   value,
+  onVerify,
 }: {
   title: string;
   value: string;
+  onVerify: () => void;
 }) {
   return (
-    <div className="flex items-end gap-2 border-b border-[var(--ep-border)] py-3 last:border-b-0 last:pb-0">
-      <div className="min-w-0 flex-1">
-        <p className="text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 border-b border-[var(--ep-border)] py-3 last:border-b-0 last:pb-0">
+      <div className="col-span-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2">
+        <p className="col-span-2 text-[length:var(--ep-text-xs)] text-[var(--ep-text-secondary)]">
           {title}
         </p>
-        <div className="mt-1 flex flex-wrap items-center gap-2">
-          <p className="text-[length:var(--ep-text-sm)] text-[var(--ep-text-secondary)]">
+
+        <div className="mt-2 flex min-w-0 items-center gap-2">
+          <p className="min-w-0 truncate text-[length:var(--ep-text-sm)] text-[var(--ep-text-secondary)]">
             {value}
           </p>
-          <span className="inline-flex shrink-0 rounded-full border border-[var(--ep-action-secondary)] bg-[var(--ep-warning-soft)] px-2 py-0.5 text-[length:var(--ep-text-xs)] font-medium text-[var(--ep-warning)]">
+
+          <span className="inline-flex h-6 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-[var(--ep-action-secondary)] bg-[var(--ep-warning-soft)] px-2 text-[length:var(--ep-text-xs)] font-medium text-[var(--ep-warning)]">
             Not verified
           </span>
         </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          onClick={onVerify}
+          title={`Verify ${title.toLowerCase()}`}
+          className="mt-2 h-6 min-w-[76px] shrink-0 justify-center rounded-full border border-[var(--ep-brand-primary)] bg-[var(--ep-info-soft)] px-2 text-[length:var(--ep-text-xs)] text-[var(--ep-brand-primary)] disabled:cursor-not-allowed disabled:opacity-100"        >
+          Verify
+        </Button>
       </div>
-      <Button
-        type="button"
-        variant="outline"
-        disabled
-        title="Verification is not available yet."
-        className="h-7 shrink-0 border-[var(--ep-brand-primary)] bg-[var(--ep-info-soft)] px-3 text-[length:var(--ep-text-xs)] text-[var(--ep-brand-primary)] disabled:cursor-not-allowed disabled:opacity-100"
-      >
-        Verify
-      </Button>
     </div>
   );
 }
 
-function ContactDetails() {
+
+
+
+function ContactDetails({
+  email,
+  mobile,
+  onVerifyEmail,
+  onVerifyMobile,
+}: {
+  email: string;
+  mobile: string;
+  onVerifyEmail: () => void;
+  onVerifyMobile: () => void;
+}) {
   return (
-    <section className={`${cardClass} p-3`}>
+    <section className={`${cardClass} @container/contact p-3`}>
       <div className="mb-2">
         <h2 className="text-[length:var(--ep-text-sm)] font-semibold text-[var(--ep-text-primary)]">
           Contact details
@@ -619,11 +948,13 @@ function ContactDetails() {
       </div>
       <ContactMethod
         title="Email address"
-        value="Add your email address"
+        value={email || "Add your email address"}
+        onVerify={onVerifyEmail}
       />
       <ContactMethod
         title="Mobile number"
-        value="Add your mobile number"
+        value={mobile || "Add your mobile number"}
+        onVerify={onVerifyMobile}
       />
     </section>
   );
@@ -894,6 +1225,9 @@ function SavedStations({
   onFilterChange: (value: StationFilter) => void;
   onRemove: (name: string) => void;
 }) {
+  const [selectedMetric, setSelectedMetric] = useState<
+    "saved" | "ready" | "nearest"
+  >("ready");
   const filters: StationFilter[] = ["All", "Available", "DC Fast", "AC"];
   const filteredStations = savedStations.filter((station) => {
     const matchesSearch = `${station.name} ${station.address}`
@@ -918,9 +1252,30 @@ function SavedStations({
       </div>
 
       <div className="mb-3 flex gap-1.5">
-        <Metric value="08" label="Saved locations" />
-        <Metric value="05" label="Ready to charge" emphasized />
-        <Metric value="1.2 km" label="Nearest station" />
+        <Metric
+          value="08"
+          label="Saved locations"
+          selected={selectedMetric === "saved"}
+          onSelect={() => {
+            setSelectedMetric("saved");
+            onFilterChange("All");
+          }}
+        />
+        <Metric
+          value="05"
+          label="Ready to charge"
+          selected={selectedMetric === "ready"}
+          onSelect={() => {
+            setSelectedMetric("ready");
+            onFilterChange("Available");
+          }}
+        />
+        <Metric
+          value="1.2 km"
+          label="Nearest station"
+          selected={selectedMetric === "nearest"}
+          onSelect={() => setSelectedMetric("nearest")}
+        />
       </div>
 
       <label className="relative block">
@@ -1048,8 +1403,15 @@ function ProfileSettingsPage({
 }: ProfileSettingsPageProps) {
   const [view, setView] = useState<SettingsView>(initialView);
   const [vehicles, setVehicles] = useState<Vehicle[]>(initialVehicles);
+  const [defaultVehicleRegistration, setDefaultVehicleRegistration] = useState(
+    initialVehicles[0]?.registration ?? "",
+  );
+  const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | undefined>();
   const [savedStations, setSavedStations] = useState<Station[]>(stations);
   const [editingVehicle, setEditingVehicle] = useState<Vehicle | undefined>();
+  const [profileDetails, setProfileDetails] = useState(initialPersonalDetails);
+  const [profileDraft, setProfileDraft] = useState(initialPersonalDetails);
+  const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [search, setSearch] = useState("");
   const [stationFilter, setStationFilter] = useState<StationFilter>("All");
   const [chargingPreferences, setChargingPreferences] = useState({
@@ -1074,23 +1436,124 @@ function ProfileSettingsPage({
     setView("vehicle-form");
   };
 
+  const beginProfileEdit = () => {
+    setProfileDraft(profileDetails);
+    setIsEditingProfile(true);
+  };
+
+  const cancelProfileEdit = () => {
+    setProfileDraft(profileDetails);
+    setIsEditingProfile(false);
+  };
+
+  const updateProfileDraft = (field: keyof PersonalDetails, value: string) => {
+    setProfileDraft((current) => ({ ...current, [field]: value }));
+  };
+
+  const runWithErrorToast = (message: string, action: () => void) => {
+    try {
+      action();
+    } catch (error) {
+      toast.error(message);
+      throw error;
+    }
+  };
+
+  const saveProfileDetails = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    runWithErrorToast("Could not save personal details.", () => {
+      setProfileDetails(profileDraft);
+      setIsEditingProfile(false);
+      toast.success("Personal details saved for this session.");
+    });
+  };
+
+  const notifyInvalidProfileDetails = (
+    event: FormEvent<HTMLFormElement>,
+  ) => {
+    if (event.currentTarget.querySelector(":invalid") === event.target) {
+      toast.warning("Please check the highlighted fields before saving.");
+    }
+  };
+
   const saveVehicle = (vehicle: Vehicle) => {
-    setVehicles((current) =>
-      editingVehicle
-        ? current.map((item) =>
-            item.registration === editingVehicle.registration ? vehicle : item,
-          )
-        : [...current, vehicle],
-    );
-    setEditingVehicle(undefined);
-    setView("vehicles");
+    runWithErrorToast("Could not save vehicle details.", () => {
+      setVehicles((current) =>
+        editingVehicle
+          ? current.map((item) =>
+              item.registration === editingVehicle.registration
+                ? vehicle
+                : item,
+            )
+          : [...current, vehicle],
+      );
+      if (
+        editingVehicle &&
+        defaultVehicleRegistration === editingVehicle.registration
+      ) {
+        setDefaultVehicleRegistration(vehicle.registration);
+      } else if (!editingVehicle && vehicles.length === 0) {
+        setDefaultVehicleRegistration(vehicle.registration);
+      }
+      setEditingVehicle(undefined);
+      setView("vehicles");
+      toast.success(
+        editingVehicle ? "Vehicle details updated." : "Vehicle added.",
+      );
+    });
+  };
+
+  const removeSelectedVehicle = () => {
+    if (!selectedVehicle) return;
+    runWithErrorToast("Could not remove vehicle.", () => {
+      const remainingVehicles = vehicles.filter(
+        (vehicle) => vehicle.registration !== selectedVehicle.registration,
+      );
+      setVehicles(remainingVehicles);
+      if (defaultVehicleRegistration === selectedVehicle.registration) {
+        setDefaultVehicleRegistration(remainingVehicles[0]?.registration ?? "");
+      }
+      setSelectedVehicle(undefined);
+      setView(remainingVehicles.length > 0 ? "vehicles" : "vehicles-empty");
+      toast.success("Vehicle removed.");
+    });
+  };
+
+  const setSelectedVehicleDefault = () => {
+    if (!selectedVehicle) return;
+    runWithErrorToast("Could not set default vehicle.", () => {
+      setDefaultVehicleRegistration(selectedVehicle.registration);
+      toast.success("Default vehicle updated.");
+    });
+  };
+
+  const confirmSelectedVehicleRemoval = () => {
+    if (!selectedVehicle) return;
+    if (
+      window.confirm(
+        `Remove ${selectedVehicle.make} ${selectedVehicle.model} (${selectedVehicle.registration})?`,
+      )
+    ) {
+      removeSelectedVehicle();
+    }
   };
 
   const togglePreference = (preference: "instant" | "auto") => {
-    setChargingPreferences((current) => ({
-      ...current,
-      [preference]: !current[preference],
-    }));
+    runWithErrorToast("Could not update charging preference.", () => {
+      setChargingPreferences((current) => ({
+        ...current,
+        [preference]: !current[preference],
+      }));
+      toast.success(
+        `${preference === "instant" ? "Instant Charging" : "Auto Charge"} preference updated.`,
+      );
+    });
+  };
+
+  const requestVerification = (method: "email" | "mobile") => {
+    toast.info(
+      `${method === "email" ? "Email" : "Mobile"} verification is not available yet.`,
+    );
   };
 
   const showProfileHeader =
@@ -1114,8 +1577,21 @@ function ProfileSettingsPage({
             <ProfileContent
               chargingPreferences={chargingPreferences}
               onTogglePreference={togglePreference}
+              profileDetails={profileDetails}
+              profileDraft={profileDraft}
+              isEditingProfile={isEditingProfile}
+              onEditProfile={beginProfileEdit}
+              onCancelProfileEdit={cancelProfileEdit}
+              onSaveProfile={saveProfileDetails}
+              onProfileInvalid={notifyInvalidProfileDetails}
+              onProfileDetailChange={updateProfileDraft}
             />
-            <ContactDetails />
+            <ContactDetails
+              email={profileDetails.email}
+              mobile={profileDetails.mobile}
+              onVerifyEmail={() => requestVerification("email")}
+              onVerifyMobile={() => requestVerification("mobile")}
+            />
             <AccountSettings onSelect={openTab} />
             <SecurityBanner />
             <LogoutButton />
@@ -1145,12 +1621,13 @@ function ProfileSettingsPage({
               onBack={() => setView("profile")}
             />
             <div className="space-y-2">
-              {vehicles.map((vehicle, index) => (
+              {vehicles.map((vehicle) => (
                 <VehicleCard
                   key={vehicle.registration}
                   vehicle={vehicle}
-                  featured={index === 0}
-                  onSelect={() => startVehicleForm(vehicle)}
+                  featured={vehicle.registration === defaultVehicleRegistration}
+                  onSelect={() => setSelectedVehicle(vehicle)}
+                  onEdit={() => startVehicleForm(vehicle)}
                 />
               ))}
             </div>
@@ -1206,6 +1683,23 @@ function ProfileSettingsPage({
           </>
         )}
       </main>
+      <BottomNavigation />
+      <VehicleActionSheet
+        vehicle={selectedVehicle}
+        isDefault={
+          selectedVehicle?.registration === defaultVehicleRegistration
+        }
+        onClose={() => setSelectedVehicle(undefined)}
+        onSetDefault={setSelectedVehicleDefault}
+        onEdit={() => {
+          if (!selectedVehicle) return;
+          const vehicleToEdit = selectedVehicle;
+          setSelectedVehicle(undefined);
+          startVehicleForm(vehicleToEdit);
+        }}
+        onRemove={confirmSelectedVehicleRemoval}
+      />
+      <Toaster />
     </div>
   );
 }
