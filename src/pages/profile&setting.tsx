@@ -1519,6 +1519,25 @@ function ProfileSettingsPage({
     });
   };
 
+  const setSelectedVehicleDefault = () => {
+    if (!selectedVehicle) return;
+    runWithErrorToast("Could not set default vehicle.", () => {
+      setDefaultVehicleRegistration(selectedVehicle.registration);
+      toast.success("Default vehicle updated.");
+    });
+  };
+
+  const confirmSelectedVehicleRemoval = () => {
+    if (!selectedVehicle) return;
+    if (
+      window.confirm(
+        `Remove ${selectedVehicle.make} ${selectedVehicle.model} (${selectedVehicle.registration})?`,
+      )
+    ) {
+      removeSelectedVehicle();
+    }
+  };
+
   const togglePreference = (preference: "instant" | "auto") => {
     runWithErrorToast("Could not update charging preference.", () => {
       setChargingPreferences((current) => ({
@@ -1665,6 +1684,22 @@ function ProfileSettingsPage({
         )}
       </main>
       <BottomNavigation />
+      <VehicleActionSheet
+        vehicle={selectedVehicle}
+        isDefault={
+          selectedVehicle?.registration === defaultVehicleRegistration
+        }
+        onClose={() => setSelectedVehicle(undefined)}
+        onSetDefault={setSelectedVehicleDefault}
+        onEdit={() => {
+          if (!selectedVehicle) return;
+          const vehicleToEdit = selectedVehicle;
+          setSelectedVehicle(undefined);
+          startVehicleForm(vehicleToEdit);
+        }}
+        onRemove={confirmSelectedVehicleRemoval}
+      />
+      <Toaster />
     </div>
   );
 }
