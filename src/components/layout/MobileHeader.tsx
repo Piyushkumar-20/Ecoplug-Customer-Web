@@ -4,6 +4,7 @@ type HeaderProps = {
   onNotificationsClick?: () => void;
   onProfileClick?: () => void;
   hasUnreadNotifications?: boolean;
+  notificationsOpen?: boolean;
   className?: string;
 };
 
@@ -11,8 +12,11 @@ export default function Header({
   onNotificationsClick,
   onProfileClick,
   hasUnreadNotifications = false,
+  notificationsOpen = false,
   className = '',
 }: HeaderProps) {
+  const isNotificationsPage = window.location.pathname === '/notifications';
+
   return (
     <header
       className={`ecoplug-header ${className}`.trim()}
@@ -32,6 +36,9 @@ export default function Header({
           type="button"
           className="ecoplug-header__icon-button"
           aria-label={hasUnreadNotifications ? 'Notifications, unread' : 'Notifications'}
+          aria-haspopup="dialog"
+          aria-expanded={notificationsOpen}
+          aria-current={isNotificationsPage ? 'page' : undefined}
           onClick={onNotificationsClick}
         >
           <Bell aria-hidden="true" size={22} strokeWidth={1.8} />

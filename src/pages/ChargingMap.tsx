@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, LocateFixed, Minus, Plus } from "lucide-react";
+import ConnectorTypeFilter from "@/components/shared/ConnectorTypeFilter";
 import SearchField from "@/components/shared/SearchField";
 import StationCard from "@/components/shared/StationCard";
 import type { ChargingStation as Station } from "@/data/mockStations";
@@ -14,9 +15,6 @@ const mapConfigError = !googleMapsApiKey
     ? "Google Maps Map ID is not configured."
     : null;
 
-type Filter = "All Stations" | "Available" | "Fast Charging";
-const filterOptions: Filter[] = ["All Stations", "Available", "Fast Charging"];
-
 function hasCoordinates(
   station: Station,
 ): station is Station & { latitude: number; longitude: number } {
@@ -30,6 +28,10 @@ function hasCoordinates(
     station.longitude >= -180 &&
     station.longitude <= 180
   );
+}
+
+function normalizeConnectorType(connectorType: string) {
+  return connectorType.toLowerCase().replace(/[\s_]+/g, "");
 }
 
 function createMarkerContent(station: Station, isSelected: boolean) {
@@ -48,8 +50,10 @@ function createMarkerContent(station: Station, isSelected: boolean) {
 
 export default function ChargingMap() {
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<Filter>("All Stations");
-  const [filterOpen, setFilterOpen] = useState(false);
+  const [connectorFilterOpen, setConnectorFilterOpen] = useState(false);
+  const [appliedConnectorTypes, setAppliedConnectorTypes] = useState<string[]>(
+    [],
+  );
   const [stations, setStations] = useState<Station[]>([]);
   const [stationsLoading, setStationsLoading] = useState(true);
   const [stationsError, setStationsError] = useState(false);
@@ -109,14 +113,18 @@ export default function ChargingMap() {
           `${station.name} ${station.area} ${station.address}`
           .toLowerCase()
           .includes(query.trim().toLowerCase());
-        const matchesFilter =
-          filter === "All Stations" ||
-          (filter === "Available" && station.availability === "Available") ||
-          (filter === "Fast Charging" &&
-            station.connectors.some((connector) => connector.power >= 50));
-        return matchesQuery && matchesFilter;
+        const matchesConnectorType =
+          appliedConnectorTypes.length === 0 ||
+          station.connectors.some((connector) =>
+            appliedConnectorTypes.some(
+              (selectedType) =>
+                normalizeConnectorType(selectedType) ===
+                normalizeConnectorType(connector.connectorType),
+            ),
+          );
+        return matchesQuery && matchesConnectorType;
       }),
-    [filter, query, stations],
+    [appliedConnectorTypes, query, stations],
   );
 
   const selectedStation =
@@ -438,33 +446,11 @@ export default function ChargingMap() {
           <SearchField
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            onFilterClick={() => setFilterOpen((open) => !open)}
-            filterActive={filter !== "All Stations"}
+            onFilterClick={() => setConnectorFilterOpen(true)}
+            filterActive={appliedConnectorTypes.length > 0}
             aria-label="Search stations or locations"
             containerClassName="ecoplug-map-search__field"
           />
-          {filterOpen && (
-            <div
-              className="ecoplug-map-filter-menu"
-              role="group"
-              aria-label="Filter charging stations"
-            >
-              {filterOptions.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  className={`ecoplug-map-filter-menu__option${filter === option ? " is-active" : ""}`}
-                  aria-pressed={filter === option}
-                  onClick={() => {
-                    setFilter(option);
-                    setFilterOpen(false);
-                  }}
-                >
-                  {option}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
       </section>
 
@@ -538,6 +524,14 @@ export default function ChargingMap() {
           </div>
         )}
       </section>
+      {connectorFilterOpen && (
+        <ConnectorTypeFilter
+          open={connectorFilterOpen}
+          appliedConnectorTypes={appliedConnectorTypes}
+          onApply={setAppliedConnectorTypes}
+          onClose={() => setConnectorFilterOpen(false)}
+        />
+      )}
     </main>
   );
 }
