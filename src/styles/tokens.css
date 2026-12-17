@@ -43,6 +43,10 @@
   --ep-border: #e6e9ee;               /* [F] */
   --ep-border-strong: #cbd2db;        /* [I] input borders, dividers on hover */
   --ep-focus-ring: #1a8af2;           /* [I] */
+  --ep-connector-filter-icon: #6b35d5;
+  --ep-connector-filter-checkbox-border: #7d8a99;
+  --ep-connector-filter-border: #d7e3e8;
+  --ep-connector-filter-apply-bg: #d5dee5;
 
   /* Actions */
   --ep-action-primary: var(--ep-brand-primary);
@@ -175,6 +179,10 @@
   --ep-border: #26344d;
   --ep-border-strong: #384866;
   --ep-focus-ring: #4da3f5;
+  --ep-connector-filter-icon: #a78bfa;
+  --ep-connector-filter-checkbox-border: var(--ep-text-muted);
+  --ep-connector-filter-border: var(--ep-border);
+  --ep-connector-filter-apply-bg: var(--ep-bg-muted);
 
   --ep-action-primary: #4da3f5;       /* lighter blue: white-on-#1F4E8C is too dark on navy */
   --ep-action-primary-fg: #0b1220;
