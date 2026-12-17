@@ -254,6 +254,42 @@
   .ecoplug-header { height: 54px; }
   .ecoplug-header__logo { width: 88px; max-height: 34px; }
 }
+
+@media (max-width: 1023px) {
+  .ecoplug-header--wallet-fixed {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+  }
+
+  body:has(.ecoplug-app-shell--wallet) {
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  .ecoplug-app-shell--wallet .wallet-page {
+    position: fixed;
+    z-index: 1;
+    top: 64px;
+    right: 0;
+    bottom: calc(var(--ecoplug-bottom-nav-height) + env(safe-area-inset-bottom));
+    left: 0;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .ecoplug-app-shell--wallet .wallet-page__content {
+    padding-bottom: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ecoplug-app-shell--wallet .wallet-page {
+    top: 54px;
+  }
+}
 /* Hide the mobile header on laptop and desktop screens */
 @media (min-width: 1024px) {
   .ecoplug-header {
