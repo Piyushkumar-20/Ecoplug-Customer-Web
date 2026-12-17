@@ -1,20 +1,122 @@
-import { useState } from "react";
-import { X } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 import BottomNavigation from "@/components/layout/BottomNavigation";
 import DesktopSidebar from "@/components/layout/DesktopSidebar";
-
 import MobileHeader from "@/components/layout/MobileHeader";
 import ChargingMap from "@/pages/ChargingMap";
+import Notifications from "@/pages/Notifications";
 import Wallet from "@/pages/Wallet";
 import ProfileSettingsPage from "@/pages/profile&setting";
+import {
+  getNotifications,
+  saveNotificationReadState,
+} from "@/services/notifications";
+import type { NotificationItem } from "@/services/notifications";
 
 function App() {
-  const [showNotifications, setShowNotifications] = useState(false);
   const currentPath = window.location.pathname;
-  const isWalletPage =
-    currentPath === "/wallet" || currentPath.startsWith("/wallet/");
+  const isNotificationsPage = currentPath === "/notifications";
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [notificationsLoading, setNotificationsLoading] = useState(true);
+  const [notificationsLoadError, setNotificationsLoadError] = useState<
+    string | null
+  >(null);
+  const [notificationsUpdateError, setNotificationsUpdateError] = useState<
+    string | null
+  >(null);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+
+  const loadNotifications = useCallback(() => getNotifications(), []);
+
+  useEffect(() => {
+    let active = true;
+
+    loadNotifications()
+      .then((loadedNotifications) => {
+        if (active) {
+          setNotifications(loadedNotifications);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setNotificationsLoadError(
+            "Notifications couldn't be loaded. Please try again.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setNotificationsLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [loadNotifications]);
+
+  const retryLoadingNotifications = useCallback(async () => {
+    setNotificationsLoading(true);
+    setNotificationsLoadError(null);
+
+    try {
+      setNotifications(await loadNotifications());
+    } catch {
+      setNotificationsLoadError(
+        "Notifications couldn't be loaded. Please try again.",
+      );
+    } finally {
+      setNotificationsLoading(false);
+    }
+  }, [loadNotifications]);
+
+  const commitNotifications = useCallback((next: NotificationItem[]) => {
+    try {
+      saveNotificationReadState(next);
+      setNotifications(next);
+      setNotificationsUpdateError(null);
+    } catch {
+      setNotificationsUpdateError(
+        "Your notification changes couldn't be saved.",
+      );
+    }
+  }, []);
+
+  const markNotificationRead = useCallback(
+    (notificationId: string) => {
+      commitNotifications(
+        notifications.map((notification) =>
+          notification.id === notificationId
+            ? { ...notification, read: true }
+            : notification,
+        ),
+      );
+    },
+    [commitNotifications, notifications],
+  );
+
+  const markAllNotificationsRead = useCallback(() => {
+    commitNotifications(
+      notifications.map((notification) => ({ ...notification, read: true })),
+    );
+  }, [commitNotifications, notifications]);
+
+  const notificationsProps = {
+    notifications,
+    loading: notificationsLoading,
+    loadError: notificationsLoadError,
+    updateError: notificationsUpdateError,
+    onRead: markNotificationRead,
+    onMarkAllRead: markAllNotificationsRead,
+    onRetry: () => void retryLoadingNotifications(),
+  };
+
   const page =
-    isWalletPage ? (
+    isNotificationsPage ? (
+      <Notifications
+        {...notificationsProps}
+        onClose={() => window.location.assign("/maps")}
+      />
+    ) : currentPath === "/wallet" ? (
       <Wallet />
     ) : ["/account", "/profile", "/settings"].includes(currentPath) ? (
       <ProfileSettingsPage />
@@ -23,54 +125,37 @@ function App() {
     );
 
   return (
-    <div className={`ecoplug-app-shell ecoplug-app-shell--map min-h-screen bg-background text-foreground${isWalletPage ? " ecoplug-app-shell--wallet" : ""}`}>
+    <div className="ecoplug-app-shell ecoplug-app-shell--map min-h-screen bg-background text-foreground">
       <DesktopSidebar />
 
       <div className="ecoplug-app-content">
         <MobileHeader
-          className={isWalletPage ? "ecoplug-header--wallet-fixed" : undefined}
-          hasUnreadNotifications
+          notificationsOpen={notificationsOpen}
+          hasUnreadNotifications={notifications.some(
+            (notification) => !notification.read,
+          )}
           onNotificationsClick={() => {
-            setShowNotifications((open) => !open);
+            if (!isNotificationsPage) {
+              setNotificationsOpen(true);
+            }
           }}
           onProfileClick={() => {
-            setShowNotifications(false);
             window.location.assign("/account");
           }}
         />
 
         {page}
-          
+
+        {!isNotificationsPage && notificationsOpen && (
+          <Notifications
+            {...notificationsProps}
+            presentation="drawer"
+            onClose={() => setNotificationsOpen(false)}
+          />
+        )}
+
         <BottomNavigation />
       </div>
-
-      {showNotifications && (
-        <>
-          <button
-            className="fixed inset-0 z-30 cursor-default"
-            aria-label="Close notifications"
-            onClick={() => setShowNotifications(false)}
-          />
-          <section
-            className="ecoplug-header-popover"
-            aria-label="Notifications"
-          >
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-bold">Notifications</h2>
-              <button
-                className="rounded-md p-1 text-muted-foreground hover:bg-muted"
-                aria-label="Close notifications"
-                onClick={() => setShowNotifications(false)}
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              You’re all caught up.
-            </p>
-          </section>
-        </>
-      )}
     </div>
   );
 }
