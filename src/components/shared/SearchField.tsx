@@ -7,6 +7,7 @@ interface SearchFieldProps extends Omit<React.ComponentProps<"input">, "type"> {
   filterLabel?: string
   filterActive?: boolean
   containerClassName?: string
+  showFilterButton?: boolean
 }
 
 function SearchField({
@@ -15,6 +16,7 @@ function SearchField({
   onFilterClick,
   filterLabel = "Open filters",
   filterActive = false,
+  showFilterButton = true,
   placeholder = "Search station or location",
   ...props
 }: SearchFieldProps) {
@@ -44,18 +46,20 @@ function SearchField({
         {...props}
       />
 
-      <button
-        type="button"
-        aria-label={filterLabel}
-        aria-pressed={filterActive}
-        onClick={onFilterClick}
-        className={cn(
-          "inline-flex h-[38px] w-[41px] shrink-0 items-center justify-center rounded-[22px] bg-[#DDECF5] text-[#245D87]",
-          "hover:bg-[#D3E5F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-        )}
-      >
-        <SlidersHorizontal aria-hidden="true" className="size-5" strokeWidth={1.58} />
-      </button>
+      {showFilterButton && (
+        <button
+          type="button"
+          aria-label={filterLabel}
+          aria-pressed={filterActive}
+          onClick={onFilterClick}
+          className={cn(
+            "inline-flex h-[38px] w-[41px] shrink-0 items-center justify-center rounded-[22px] bg-[#DDECF5] text-[#245D87]",
+            "hover:bg-[#D3E5F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          )}
+        >
+          <SlidersHorizontal aria-hidden="true" className="size-5" strokeWidth={1.58} />
+        </button>
+      )}
     </div>
   )
 }

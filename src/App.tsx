@@ -4,13 +4,17 @@ import BottomNavigation from "@/components/layout/BottomNavigation";
 import DesktopSidebar from "@/components/layout/DesktopSidebar";
 import MobileHeader from "@/components/layout/MobileHeader";
 import ChargingMap from "@/pages/ChargingMap";
+import Wallet from "@/pages/Wallet";
 
 function App() {
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
+  const pathname = window.location.pathname;
+  const isWalletPage =
+    pathname === "/wallet" || pathname.startsWith("/wallet/");
 
   return (
-    <div className="ecoplug-app-shell ecoplug-app-shell--map min-h-screen bg-background text-foreground">
+    <div className={`ecoplug-app-shell min-h-screen bg-background text-foreground${isWalletPage ? "" : " ecoplug-app-shell--map"}`}>
       <DesktopSidebar />
 
       <div className="ecoplug-app-content">
@@ -25,9 +29,7 @@ function App() {
             setShowProfile(true);
           }}
         />
-
-        <ChargingMap />
-          
+        {isWalletPage ? <Wallet /> : <ChargingMap />}
         <BottomNavigation />
       </div>
 
