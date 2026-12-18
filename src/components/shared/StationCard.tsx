@@ -6,7 +6,6 @@ type StationCardProps = {
   isBookmarked: boolean;
   isSelected: boolean;
   onBookmarkToggle: () => void;
-  onSelect: () => void;
 };
 
 export default function StationCard({
@@ -14,7 +13,6 @@ export default function StationCard({
   isBookmarked,
   isSelected,
   onBookmarkToggle,
-  onSelect,
 }: StationCardProps) {
   const availableCount = station.connectors.filter(
     (connector) => connector.availability === 'Available',
@@ -32,11 +30,11 @@ export default function StationCard({
 
   return (
     <article className="ecoplug-station-card">
-      <button
-        type="button"
+      <a
+        href={`/chargers/${encodeURIComponent(station.id)}`}
         className="ecoplug-station-card__select"
-        aria-pressed={isSelected}
-        onClick={onSelect}
+        aria-label={`View charger details for ${station.name}`}
+        aria-current={isSelected ? "location" : undefined}
       >
         <div className="ecoplug-station-card__title-row">
           <div className="ecoplug-station-card__details">
@@ -108,7 +106,7 @@ export default function StationCard({
             </div>
           ))}
         </div>
-      </button>
+      </a>
 
       <button
         type="button"
@@ -117,7 +115,10 @@ export default function StationCard({
           isBookmarked ? 'from' : 'to'
         } bookmarks`}
         aria-pressed={isBookmarked}
-        onClick={onBookmarkToggle}
+        onClick={(event) => {
+          event.stopPropagation();
+          onBookmarkToggle();
+        }}
       >
         <Bookmark aria-hidden="true" size={17} strokeWidth={1.8} />
       </button>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import BottomNavigation from "@/components/layout/BottomNavigation";
 import DesktopSidebar from "@/components/layout/DesktopSidebar";
 import MobileHeader from "@/components/layout/MobileHeader";
@@ -14,8 +14,11 @@ import {
 } from "@/services/notifications";
 import type { NotificationItem } from "@/services/notifications";
 
+const ChargerDetails = lazy(() => import("@/pages/ChargerDetails"));
+
 function App() {
   const currentPath = window.location.pathname;
+  const chargerDetailsMatch = currentPath.match(/^\/chargers\/([^/]+)\/?$/);
   const isNotificationsPage = currentPath === "/notifications";
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [notificationsLoading, setNotificationsLoading] = useState(true);
@@ -118,6 +121,18 @@ function App() {
         {...notificationsProps}
         onClose={() => window.location.assign("/maps")}
       />
+    ) : chargerDetailsMatch ? (
+      <Suspense
+        fallback={
+          <main className="charger-details-screen">
+            <div className="charger-details-state" role="status">
+              Loading charger details…
+            </div>
+          </main>
+        }
+      >
+        <ChargerDetails stationId={decodeURIComponent(chargerDetailsMatch[1])} />
+      </Suspense>
     ) : currentPath === "/wallet" ? (
       <Wallet />
     ) : currentPath === "/support" ? (
@@ -133,7 +148,11 @@ function App() {
   }
 
   return (
-    <div className="ecoplug-app-shell ecoplug-app-shell--map min-h-screen bg-background text-foreground">
+    <div
+      className={`ecoplug-app-shell ecoplug-app-shell--map min-h-screen bg-background text-foreground${
+        chargerDetailsMatch ? " ecoplug-app-shell--charger-details" : ""
+      }`}
+    >
       <DesktopSidebar />
 
       <div className="ecoplug-app-content">

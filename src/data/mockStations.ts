@@ -3,14 +3,18 @@ export type StationAvailability = "Available" | "In Use" | "Offline";
 export type ConnectorAvailability =
   | "Available"
   | "In Use"
-  | "Unavailable";
+  | "Unavailable"
+  | "Offline";
 
 export interface ChargingStationConnector {
   id: string;
+  name?: string | null;
   connectorType: string;
   power: number;
   currentType: "AC" | "DC";
   availability: ConnectorAvailability;
+  pricePerKwh?: number | null;
+  lastUsed?: string | null;
 }
 
 export interface ChargingStation {
