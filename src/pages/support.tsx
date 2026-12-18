@@ -564,8 +564,9 @@ function SupportPage() {
       return;
     }
 
-    toast.info(
+    toast.error(
       "Refund requests are not connected to a service yet. Your details have not been submitted.",
+      { id: "refund-submission-unavailable" },
     );
   };
 
@@ -604,6 +605,7 @@ function SupportPage() {
                 icon={MessageCircle}
                 title="WhatsApp Support"
                 meta="Typical response: under 5 minutes"
+                description="Chat with our support team on WhatsApp."
                 action="Start Chat"
                 href="https://www.ecoplug.in/contact"
                 iconClass="bg-[var(--ep-primary-soft)] text-[var(--ep-connector-filter-icon)]"
@@ -621,6 +623,7 @@ function SupportPage() {
                 icon={CircleHelp}
                 title="Frequently Asked Questions"
                 meta="Self-service help centre"
+                description="Find answers to common charging and account questions."
                 action="Browse FAQs"
                 onClick={() => setScreen("faq")}
                 iconClass="bg-[var(--ep-success-soft)] text-[var(--ep-success)]"
@@ -818,7 +821,7 @@ function SupportPage() {
                       Secure wallet
                     </span>
                   </div>
-                  <p className="mt-2 text-[length:var(--ep-text-2xl)] leading-[var(--ep-leading-2xl)] font-bold text-[var(--ep-text-primary)]">
+                  <p className="mt-2 text-[length:var(--ep-text-lg)] leading-[var(--ep-leading-lg)] font-bold text-[var(--ep-text-primary)]">
                     ₹{availableRefundBalance.toFixed(2)}
                   </p>
                   <p className="mt-1 text-[length:var(--ep-text-xs)] leading-[var(--ep-leading-xs)] text-[var(--ep-text-secondary)]">
@@ -826,23 +829,25 @@ function SupportPage() {
                   </p>
                 </section>
 
-                <div
-                  role="status"
-                  className="flex items-start gap-3 rounded-xl border border-[var(--ep-status-busy-border)] bg-[var(--ep-warning-soft)] p-3.5"
-                >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ep-bg-card)] text-[var(--ep-warning)]">
-                    <AlertTriangle aria-hidden="true" className="size-5" />
-                  </span>
-                  <div>
-                    <p className="text-[length:var(--ep-text-sm)] leading-5 font-semibold text-[var(--ep-warning)]">
-                      No refundable balance available
-                    </p>
-                    <p className="mt-1 text-[length:var(--ep-text-xs)] leading-[var(--ep-leading-xs)] text-[var(--ep-text-secondary)]">
-                      Your wallet has ₹{availableRefundBalance.toFixed(2)}. You
-                      can request a refund when eligible funds are available.
-                    </p>
+                {availableRefundBalance <= 0 && (
+                  <div
+                    role="status"
+                    className="flex items-start gap-3 rounded-xl border border-[var(--ep-status-busy-border)] bg-[var(--ep-warning-soft)] p-3.5"
+                  >
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ep-bg-card)] text-[var(--ep-warning)]">
+                      <AlertTriangle aria-hidden="true" className="size-5" />
+                    </span>
+                    <div>
+                      <p className="text-[length:var(--ep-text-xs)] leading-[var(--ep-leading-xs)] font-semibold text-[var(--ep-warning)]">
+                        No refundable balance available
+                      </p>
+                      <p className="mt-1 text-[length:var(--ep-text-xs)] leading-[var(--ep-leading-xs)] text-[var(--ep-text-secondary)]">
+                        No eligible balance is available, so the amount field is
+                        disabled. It unlocks when eligible funds are available.
+                      </p>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <form
                   className="space-y-4 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0"
@@ -852,12 +857,12 @@ function SupportPage() {
                   <div>
                     <label
                       htmlFor="refund-amount"
-                      className="mb-1.5 block text-[length:var(--ep-text-sm)] leading-5 font-medium text-[var(--ep-text-primary)]"
+                      className="mb-1.5 block text-[length:var(--ep-text-xs)] leading-[var(--ep-leading-xs)] font-medium text-[var(--ep-text-primary)]"
                     >
                       Refund amount
                     </label>
                     <div className="flex h-14 items-center gap-3 rounded-lg border border-[var(--ep-border)] bg-[var(--ep-bg-muted)] px-3">
-                      <span className="text-[length:var(--ep-text-base)] font-semibold text-[var(--ep-text-secondary)]">
+                      <span className="text-[length:var(--ep-text-sm)] font-semibold text-[var(--ep-text-secondary)]">
                         ₹
                       </span>
                       <Input
@@ -1081,7 +1086,11 @@ function SupportPage() {
                       <Button
                         type="submit"
                         disabled={!isRefundFormValid}
-                        className="h-14 w-full rounded-xl bg-[var(--ep-action-primary)] text-[length:var(--ep-text-sm)] font-semibold text-[var(--ep-action-primary-fg)] transition-colors duration-200 hover:bg-[var(--ep-action-primary-hover)] disabled:bg-[var(--ep-info-soft)] disabled:text-[var(--ep-text-secondary)] disabled:opacity-100"
+                        className={`h-14 w-full rounded-xl text-[length:var(--ep-text-sm)] font-semibold transition-colors duration-200 disabled:opacity-100 ${
+                          isRefundFormValid
+                            ? "cursor-pointer bg-[var(--ep-action-primary)] text-[var(--ep-action-primary-fg)] hover:bg-[var(--ep-action-primary-hover)]"
+                            : "cursor-not-allowed bg-[var(--ep-info-soft)] text-[var(--ep-text-secondary)]"
+                        }`}
                       >
                         Submit refund request
                       </Button>
