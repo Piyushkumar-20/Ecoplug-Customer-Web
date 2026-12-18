@@ -1,5 +1,5 @@
-import { Headset, Map, Route, Wallet } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { Headset, Map, Route, Wallet } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 type NavigationItem = {
   label: string;
@@ -8,10 +8,10 @@ type NavigationItem = {
 };
 
 const navigationItems: NavigationItem[] = [
-  { label: 'Maps', href: '/maps', icon: Map },
-  { label: 'Wallet', href: '/wallet', icon: Wallet },
-  { label: 'Trips', href: '/trips', icon: Route },
-  { label: 'Support', href: '/support', icon: Headset },
+  { label: "Maps", href: "/maps", icon: Map },
+  { label: "Wallet", href: "/wallet", icon: Wallet },
+  { label: "Trips", href: "/trips", icon: Route },
+  { label: "Support", href: "/support", icon: Headset },
 ];
 
 export default function BottomNavigation() {
@@ -23,17 +23,22 @@ export default function BottomNavigation() {
         const isActive =
           currentPath === href ||
           currentPath.startsWith(`${href}/`) ||
-          (label === 'Maps' && (currentPath === '/' || currentPath === '/maps'));
+          (label === "Maps" &&
+            (currentPath === "/" || currentPath === "/maps"));
 
         return (
           <a
             key={label}
-            className={`ecoplug-bottom-nav__item${isActive ? ' is-active' : ''}`}
+            className={`ecoplug-bottom-nav__item${isActive ? " is-active" : ""}`}
             href={href}
-            aria-current={isActive ? 'page' : undefined}
+            aria-current={isActive ? "page" : undefined}
           >
             <span className="ecoplug-bottom-nav__icon-area" aria-hidden="true">
-              <Icon className="ecoplug-bottom-nav__icon" size={22} strokeWidth={1.8} />
+              <Icon
+                className="ecoplug-bottom-nav__icon"
+                size={22}
+                strokeWidth={1.8}
+              />
             </span>
             <span className="ecoplug-bottom-nav__label">{label}</span>
           </a>

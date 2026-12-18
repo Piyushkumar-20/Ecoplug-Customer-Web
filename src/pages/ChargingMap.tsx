@@ -1,8 +1,19 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, LocateFixed } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  LocateFixed,
+} from "lucide-react";
 import ConnectorTypeFilter from "@/components/shared/ConnectorTypeFilter";
 import SearchField from "@/components/shared/SearchField";
 import StationCard from "@/components/shared/StationCard";
+import chargingPinUrl from "@/assets/ecoplug-charging-pin.svg";
 import type { ChargingStation as Station } from "@/data/mockStations";
 import { loadGoogleMaps } from "@/lib/googleMaps";
 import { getStations } from "@/services/stations";
@@ -38,13 +49,19 @@ function createMarkerContent(station: Station, isSelected: boolean) {
   const marker = document.createElement("div");
   marker.className = `ecoplug-google-marker${isSelected ? " is-selected" : ""}`;
   marker.setAttribute("aria-hidden", "true");
+  const image = document.createElement("img");
+  image.className = "ecoplug-google-marker__pin";
+  image.src = chargingPinUrl;
+  image.alt = "";
+  marker.append(image);
 
-  if (!isSelected) {
-    const icon = document.createElement("img");
-    icon.src = station.availability === "Available" ? "/map-station-available.svg" : "/map-station-offline.svg";
-    icon.alt = "";
-    marker.append(icon);
+  if (isSelected) {
+    const label = document.createElement("span");
+    label.className = "ecoplug-google-marker__label";
+    label.textContent = station.name;
+    marker.append(label);
   }
+
   return marker;
 }
 
@@ -252,6 +269,8 @@ export default function ChargingMap() {
         position: { lat: station.latitude, lng: station.longitude },
         title: station.name,
         gmpClickable: true,
+        anchorLeft: "-50%",
+        anchorTop: "-86%",
       });
       marker.append(createMarkerContent(station, false));
       const handleMarkerClick = () => selectStation(station);
@@ -296,10 +315,7 @@ export default function ChargingMap() {
       const station = visibleStations.find((item) => item.id === stationId);
       if (station) {
         marker.replaceChildren(
-          createMarkerContent(
-            station,
-            station.id === selectedStation.id,
-          ),
+          createMarkerContent(station, station.id === selectedStation.id),
         );
         marker.zIndex = station.id === selectedStation.id ? 1000 : 1;
       }
