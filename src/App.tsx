@@ -6,7 +6,8 @@ import ChargingMap from "@/pages/ChargingMap";
 import Notifications from "@/pages/Notifications";
 import Wallet from "@/pages/Wallet";
 import ProfileSettingsPage from "@/pages/profile&setting";
-import SearchPage from "@/pages/SearchPage";
+import SupportPage from "@/pages/support";
+import SearchPage from "@/pages/SearchPage
 import {
   getNotifications,
   saveNotificationReadState,
@@ -119,6 +120,8 @@ function App() {
       />
     ) : currentPath === "/wallet" ? (
       <Wallet />
+    ) : currentPath === "/support" ? (
+      <SupportPage />
     ) : ["/account", "/profile", "/settings"].includes(currentPath) ? (
       <ProfileSettingsPage />
     ) : (
