@@ -1155,7 +1155,6 @@ function SupportPage() {
 
       <Toaster
         position="bottom-right"
-        closeButton
         offset={{
           bottom:
             "calc(var(--ecoplug-bottom-nav-height) + env(safe-area-inset-bottom) + 12px)",
