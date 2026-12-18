@@ -1,8 +1,19 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, LocateFixed, Minus, Plus } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  LocateFixed,
+} from "lucide-react";
 import ConnectorTypeFilter from "@/components/shared/ConnectorTypeFilter";
 import SearchField from "@/components/shared/SearchField";
 import StationCard from "@/components/shared/StationCard";
+import chargingPinUrl from "@/assets/ecoplug-charging-pin.svg";
 import type { ChargingStation as Station } from "@/data/mockStations";
 import { loadGoogleMaps } from "@/lib/googleMaps";
 import { getStations } from "@/services/stations";
@@ -38,18 +49,24 @@ function createMarkerContent(station: Station, isSelected: boolean) {
   const marker = document.createElement("div");
   marker.className = `ecoplug-google-marker${isSelected ? " is-selected" : ""}`;
   marker.setAttribute("aria-hidden", "true");
+  const image = document.createElement("img");
+  image.className = "ecoplug-google-marker__pin";
+  image.src = chargingPinUrl;
+  image.alt = "";
+  marker.append(image);
 
-  if (!isSelected) {
-    const icon = document.createElement("img");
-    icon.src = station.availability === "Available" ? "/map-station-available.svg" : "/map-station-offline.svg";
-    icon.alt = "";
-    marker.append(icon);
+  if (isSelected) {
+    const label = document.createElement("span");
+    label.className = "ecoplug-google-marker__label";
+    label.textContent = station.name;
+    marker.append(label);
   }
+
   return marker;
 }
 
 export default function ChargingMap() {
-  const [query, setQuery] = useState("");
+  const query = new URLSearchParams(window.location.search).get("q") ?? "";
   const [connectorFilterOpen, setConnectorFilterOpen] = useState(false);
   const [appliedConnectorTypes, setAppliedConnectorTypes] = useState<string[]>(
     [],
@@ -58,7 +75,7 @@ export default function ChargingMap() {
   const [stationsLoading, setStationsLoading] = useState(true);
   const [stationsError, setStationsError] = useState(false);
   const [selectedStationId, setSelectedStationId] = useState<string | null>(
-    null,
+    () => new URLSearchParams(window.location.search).get("station"),
   );
   const [bookmarkedStationIds, setBookmarkedStationIds] = useState<Set<string>>(
     () => new Set(),
@@ -252,6 +269,8 @@ export default function ChargingMap() {
         position: { lat: station.latitude, lng: station.longitude },
         title: station.name,
         gmpClickable: true,
+        anchorLeft: "-50%",
+        anchorTop: "-86%",
       });
       marker.append(createMarkerContent(station, false));
       const handleMarkerClick = () => selectStation(station);
@@ -296,10 +315,7 @@ export default function ChargingMap() {
       const station = visibleStations.find((item) => item.id === stationId);
       if (station) {
         marker.replaceChildren(
-          createMarkerContent(
-            station,
-            station.id === selectedStation.id,
-          ),
+          createMarkerContent(station, station.id === selectedStation.id),
         );
         marker.zIndex = station.id === selectedStation.id ? 1000 : 1;
       }
@@ -316,13 +332,6 @@ export default function ChargingMap() {
       mapRef.current?.setZoom(16);
     }
   }, [mapReady, selectedStation, visibleStations]);
-
-  const zoomMap = (amount: number) => {
-    const currentZoom = mapRef.current?.getZoom();
-    if (currentZoom !== undefined) {
-      mapRef.current?.setZoom(Math.max(3, Math.min(20, currentZoom + amount)));
-    }
-  };
 
   const recenterMap = () => {
     const map = mapRef.current;
@@ -398,26 +407,6 @@ export default function ChargingMap() {
           <button
             type="button"
             className="ecoplug-map-control"
-            aria-label="Zoom in"
-            title="Zoom in"
-            disabled={!mapReady}
-            onClick={() => zoomMap(1)}
-          >
-            <Plus aria-hidden="true" size={20} />
-          </button>
-          <button
-            type="button"
-            className="ecoplug-map-control"
-            aria-label="Zoom out"
-            title="Zoom out"
-            disabled={!mapReady}
-            onClick={() => zoomMap(-1)}
-          >
-            <Minus aria-hidden="true" size={20} />
-          </button>
-          <button
-            type="button"
-            className="ecoplug-map-control"
             aria-label="Recenter map"
             title="Recenter map"
             disabled={!mapReady || visibleStations.length === 0}
@@ -445,7 +434,12 @@ export default function ChargingMap() {
         <div className="ecoplug-map-search">
           <SearchField
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            readOnly
+            onFocus={() => {
+              const params = new URLSearchParams();
+              if (query.trim()) params.set("q", query.trim());
+              window.location.assign(`/search${params.size ? `?${params}` : ""}`);
+            }}
             onFilterClick={() => setConnectorFilterOpen(true)}
             filterActive={appliedConnectorTypes.length > 0}
             aria-label="Search stations or locations"

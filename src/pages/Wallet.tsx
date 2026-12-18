@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import walletLogo from "@/assets/bottom-nav-wallet.svg";
 import SearchField from "@/components/shared/SearchField";
 import {
   Check,
@@ -10,6 +9,7 @@ import {
   CreditCard,
   Landmark,
   Plus,
+  Wallet as WalletIcon,
   RotateCcw,
   Smartphone,
   X,
@@ -100,7 +100,7 @@ function WalletOverview({
         </div>
 
         <span className="wallet-balance-card__icon">
-          <img src={walletLogo} alt="" />
+          <WalletIcon className="ecoplug-bottom-nav__icon" />
         </span>
       </section>
 

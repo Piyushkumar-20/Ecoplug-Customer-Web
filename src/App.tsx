@@ -7,6 +7,7 @@ import Notifications from "@/pages/Notifications";
 import Wallet from "@/pages/Wallet";
 import ProfileSettingsPage from "@/pages/profile&setting";
 import SupportPage from "@/pages/support";
+import SearchPage from "@/pages/SearchPage
 import {
   getNotifications,
   saveNotificationReadState,
@@ -126,6 +127,10 @@ function App() {
     ) : (
       <ChargingMap />
     );
+
+  if (currentPath === "/search") {
+    return <SearchPage />;
+  }
 
   return (
     <div className="ecoplug-app-shell ecoplug-app-shell--map min-h-screen bg-background text-foreground">
