@@ -66,7 +66,7 @@ function createMarkerContent(station: Station, isSelected: boolean) {
 }
 
 export default function ChargingMap() {
-  const [query, setQuery] = useState("");
+  const query = new URLSearchParams(window.location.search).get("q") ?? "";
   const [connectorFilterOpen, setConnectorFilterOpen] = useState(false);
   const [appliedConnectorTypes, setAppliedConnectorTypes] = useState<string[]>(
     [],
@@ -75,7 +75,7 @@ export default function ChargingMap() {
   const [stationsLoading, setStationsLoading] = useState(true);
   const [stationsError, setStationsError] = useState(false);
   const [selectedStationId, setSelectedStationId] = useState<string | null>(
-    null,
+    () => new URLSearchParams(window.location.search).get("station"),
   );
   const [bookmarkedStationIds, setBookmarkedStationIds] = useState<Set<string>>(
     () => new Set(),
@@ -434,7 +434,12 @@ export default function ChargingMap() {
         <div className="ecoplug-map-search">
           <SearchField
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            readOnly
+            onFocus={() => {
+              const params = new URLSearchParams();
+              if (query.trim()) params.set("q", query.trim());
+              window.location.assign(`/search${params.size ? `?${params}` : ""}`);
+            }}
             onFilterClick={() => setConnectorFilterOpen(true)}
             filterActive={appliedConnectorTypes.length > 0}
             aria-label="Search stations or locations"
