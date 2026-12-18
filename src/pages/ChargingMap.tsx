@@ -466,7 +466,6 @@ export default function ChargingMap() {
                   isBookmarked={bookmarkedStationIds.has(station.id)}
                   isSelected={selectedStation?.id === station.id}
                   onBookmarkToggle={() => toggleBookmark(station.id)}
-                  onSelect={() => selectStation(station)}
                 />
               ))}
             </div>
