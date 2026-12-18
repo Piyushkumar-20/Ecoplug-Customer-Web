@@ -24,7 +24,9 @@ export default function BottomNavigation() {
           currentPath === href ||
           currentPath.startsWith(`${href}/`) ||
           (label === "Maps" &&
-            (currentPath === "/" || currentPath === "/maps"));
+            (currentPath === "/" ||
+              currentPath === "/maps" ||
+              currentPath.startsWith("/chargers/")));
 
         return (
           <a

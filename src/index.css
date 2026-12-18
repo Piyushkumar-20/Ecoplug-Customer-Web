@@ -1352,7 +1352,8 @@
 
 .ecoplug-station-card {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
   width: min(350px, calc(100vw - 32px));
   max-height: calc(
     100dvh - var(--ecoplug-map-header-height) -
@@ -1372,6 +1373,8 @@
 .ecoplug-station-card__select {
   position: relative;
   display: flex;
+  grid-column: 1 / -1;
+  grid-row: 1;
   min-width: 0;
   flex-direction: column;
   gap: 4px;
@@ -1381,6 +1384,7 @@
   color: inherit;
   padding: 0;
   text-align: left;
+  text-decoration: none;
   box-sizing: border-box;
   cursor: pointer;
 }
@@ -1403,17 +1407,15 @@
 }
 
 .ecoplug-station-card__title {
-  display: -webkit-box;
-  overflow: hidden;
+  display: block;
   margin: 0;
   color: var(--ep-text-primary);
   font-size: clamp(16px, 4.4vw, 18px);
   font-weight: 700;
   letter-spacing: -0.35px;
   line-height: 1.15;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .ecoplug-station-card__subtitle {
@@ -1430,13 +1432,15 @@
 }
 
 .ecoplug-station-card__bookmark {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  top: 0;
-  right: 0;
   display: flex;
+  grid-column: 2;
+  grid-row: 1;
   width: 36px;
   height: 36px;
+  align-self: start;
+  justify-self: end;
   align-items: center;
   justify-content: center;
   border: 0;
@@ -3401,5 +3405,709 @@ section.ecoplug-notifications-drawer__panel {
 
   .ecoplug-search-page__empty {
     padding-top: 88px;
+  }
+}
+
+.ecoplug-app-shell--charger-details .ecoplug-header {
+  height: 64px;
+}
+
+.charger-details-screen {
+  display: flex;
+  width: 100%;
+  height: calc(
+    100dvh - 64px - var(--ecoplug-bottom-nav-height) -
+      env(safe-area-inset-bottom)
+  );
+  min-height: 360px;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ep-bg-muted);
+  color: var(--ep-text-primary);
+}
+
+.charger-details-tabs {
+  z-index: 1;
+  display: flex;
+  height: 56px;
+  flex: 0 0 56px;
+  align-items: center;
+  border-bottom: 1px solid var(--ep-border);
+  background: var(--ep-bg-card);
+  padding: 0 8px;
+}
+
+.charger-details-tabs__back,
+.charger-details-tabs__action {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ep-text-secondary);
+  cursor: pointer;
+}
+
+.charger-details-tabs__back:hover,
+.charger-details-tabs__action:hover {
+  background: var(--ep-bg-muted);
+  color: var(--ep-text-primary);
+}
+
+.charger-details-tabs__back:focus-visible,
+.charger-details-tabs__action:focus-visible,
+.charger-details-tabs__tab:focus-visible,
+.charger-station-summary__directions:focus-visible {
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: 1px;
+}
+
+.charger-details-tabs__tab {
+  position: relative;
+  display: inline-flex;
+  width: 80px;
+  height: 48px;
+  flex: 0 0 80px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--ep-text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: var(--ep-weight-semibold);
+  cursor: pointer;
+}
+
+.charger-details-tabs__tab::after {
+  position: absolute;
+  right: 20px;
+  bottom: 4px;
+  left: 20px;
+  height: 2px;
+  background: transparent;
+  content: "";
+}
+
+.charger-details-tabs__tab.is-active {
+  color: var(--ep-brand-primary-light);
+}
+
+.charger-details-tabs__tab.is-active::after {
+  background: var(--ep-brand-primary-light);
+}
+
+.charger-details-tabs__spacer {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.charger-details-tabs__action.is-active {
+  color: var(--ep-brand-primary);
+}
+
+.charger-details-scroll {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 16px;
+  scrollbar-width: thin;
+}
+
+.charger-details-content {
+  display: flex;
+  width: 100%;
+  max-width: 1180px;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 auto;
+}
+
+.charger-station-summary {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 100px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--ep-border);
+  border-radius: 16px;
+  background: var(--ep-bg-card);
+  padding: 10px 58px 10px 20px;
+  box-shadow: var(--ep-shadow-sm);
+  box-sizing: border-box;
+}
+
+.charger-station-summary::before {
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 4px;
+  border-radius: 16px 0 0 16px;
+  background: var(--ep-brand-secondary);
+  content: "";
+}
+
+.charger-station-summary__copy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.charger-station-summary h1 {
+  overflow: hidden;
+  margin: 0;
+  color: var(--ep-text-primary);
+  font-size: 18px;
+  font-weight: var(--ep-weight-bold);
+  line-height: 26px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charger-station-summary p {
+  overflow: hidden;
+  margin: 0;
+  color: var(--ep-text-secondary);
+  font-size: 12px;
+  font-weight: var(--ep-weight-regular);
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charger-station-summary__meta {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.charger-station-summary__type {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--ep-brand-secondary);
+  padding: 3px 10px;
+  color: var(--ep-text-primary);
+  font-size: 12px;
+  font-weight: var(--ep-weight-semibold);
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.charger-station-summary__availability {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.charger-station-summary__availability strong {
+  overflow: hidden;
+  color: var(--ep-success);
+  font-size: 12px;
+  font-weight: var(--ep-weight-semibold);
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charger-station-summary__dots {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+}
+
+.charger-station-summary__dots > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ep-border-strong);
+}
+
+.charger-station-summary__dots > span.is-available {
+  background: var(--ep-success);
+}
+
+.charger-station-summary__directions {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ep-brand-primary);
+  border-radius: 12px;
+  background: var(--ep-bg-card);
+  color: var(--ep-brand-primary);
+  cursor: pointer;
+}
+
+.charger-station-summary__directions:hover {
+  background: var(--ep-primary-soft);
+}
+
+.charger-connector-section {
+  overflow: hidden;
+  border: 1px solid var(--ep-border);
+  border-radius: 16px;
+  background: var(--ep-bg-card);
+  box-shadow: var(--ep-shadow-sm);
+}
+
+.charger-connector-section__heading {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--ep-border);
+  background: var(--ep-bg-surface-secondary);
+  padding: 8px 10px;
+}
+
+.charger-connector-section__heading h2 {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--ep-text-primary);
+  font-size: 15px;
+  font-weight: var(--ep-weight-semibold);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.charger-connector-section__heading > span:not(.charger-connector-section__type) {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: var(--ep-text-secondary);
+  font-size: 11px;
+  font-weight: var(--ep-weight-medium);
+  line-height: 16px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charger-connector-section__type {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  border-radius: 6px;
+  background: var(--ep-primary-soft);
+  padding: 2px 8px;
+  color: var(--ep-brand-primary);
+  font-size: 11px;
+  font-weight: var(--ep-weight-semibold);
+  line-height: 17px;
+}
+
+.charger-connector-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px;
+}
+
+.charger-connector-card {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 98px;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--ep-border);
+  border-radius: 12px;
+  background: var(--ep-bg-card);
+  padding: 10px;
+  color: var(--ep-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    border-color var(--ep-duration-fast) ease,
+    background-color var(--ep-duration-fast) ease;
+}
+
+.charger-connector-card:hover:not(:disabled) {
+  border-color: var(--ep-border-strong);
+}
+
+.charger-connector-card:focus-visible {
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: 2px;
+}
+
+.charger-connector-card.is-selected {
+  border-color: var(--ep-brand-primary);
+  background: var(--ep-primary-soft);
+}
+
+.charger-connector-card:disabled {
+  cursor: not-allowed;
+}
+
+.charger-connector-card__identity {
+  display: flex;
+  min-width: 0;
+  min-height: 37px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.charger-connector-card__name-type {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.charger-connector-card__name-type strong {
+  overflow: hidden;
+  color: var(--ep-text-primary);
+  font-size: 14px;
+  font-weight: var(--ep-weight-semibold);
+  line-height: 18px;
+  text-overflow: ellipsis;
+}
+
+.charger-connector-card__name-type > span {
+  overflow: hidden;
+  color: var(--ep-text-secondary);
+  font-size: 12px;
+  font-weight: var(--ep-weight-regular);
+  line-height: 16px;
+  text-overflow: ellipsis;
+}
+
+.charger-connector-card__availability {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.charger-connector-card__status {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: var(--ep-weight-semibold);
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.charger-connector-card__status.is-available {
+  background: var(--ep-status-available-bg);
+  color: var(--ep-status-available-fg);
+}
+
+.charger-connector-card__status.is-busy {
+  background: var(--ep-status-busy-bg);
+  color: var(--ep-status-busy-fg);
+}
+
+.charger-connector-card__status.is-offline,
+.charger-connector-card__status.is-unavailable {
+  background: var(--ep-status-offline-bg);
+  color: var(--ep-status-offline-fg);
+}
+
+.charger-connector-card__radio {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ep-text-muted);
+  border-radius: 50%;
+  background: var(--ep-bg-card);
+  box-sizing: border-box;
+}
+
+.charger-connector-card__radio > span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ep-brand-primary);
+}
+
+.charger-connector-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.charger-connector-card__metric {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.charger-connector-card__metric > span {
+  overflow: hidden;
+  color: var(--ep-text-muted);
+  font-size: 11px;
+  font-weight: var(--ep-weight-regular);
+  line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charger-connector-card__metric > strong {
+  overflow-wrap: anywhere;
+  color: var(--ep-text-primary);
+  font-size: 13px;
+  font-weight: var(--ep-weight-semibold);
+  line-height: 18px;
+}
+
+.charger-details-action-bar {
+  z-index: 1;
+  display: grid;
+  flex: 0 0 auto;
+  min-height: 88px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+  border-top: 1px solid var(--ep-border);
+  background: var(--ep-bg-card);
+  padding: 12px 16px;
+}
+
+.charger-details-action-bar__summary {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.charger-details-action-bar__summary strong {
+  overflow: hidden;
+  color: var(--ep-text-primary);
+  font-size: 14px;
+  font-weight: var(--ep-weight-semibold);
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charger-details-action-bar__summary span {
+  overflow: hidden;
+  color: var(--ep-text-secondary);
+  font-size: 12px;
+  font-weight: var(--ep-weight-regular);
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charger-details-action-bar__start {
+  min-height: 48px;
+  gap: 8px;
+  border-radius: 12px;
+  background: var(--ep-action-primary);
+  padding: 12px 20px;
+  color: var(--ep-action-primary-fg);
+  font-size: 15px;
+  font-weight: var(--ep-weight-semibold);
+}
+
+.charger-details-action-bar__start:hover:not(:disabled) {
+  background: var(--ep-action-primary-hover);
+}
+
+.charger-details-action-bar__start:disabled {
+  background: var(--ep-bg-muted);
+  color: var(--ep-text-disabled);
+  opacity: 1;
+}
+
+.charger-details-action-bar__message {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  color: var(--ep-text-secondary);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.charger-details-action-bar__message svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.charger-details-state {
+  display: flex;
+  min-height: 160px;
+  align-items: center;
+  justify-content: center;
+  color: var(--ep-text-secondary);
+  font-size: 14px;
+  text-align: center;
+}
+
+.charger-details-error {
+  align-self: center;
+}
+
+.charger-details-reviews {
+  display: flex;
+  min-height: 320px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ep-border);
+  border-radius: 16px;
+  background: var(--ep-bg-card);
+  padding: 24px;
+  text-align: center;
+}
+
+.charger-details-reviews__icon {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--ep-primary-soft);
+  color: var(--ep-brand-primary);
+}
+
+.charger-details-reviews h1 {
+  margin: 14px 0 4px;
+  color: var(--ep-text-primary);
+  font-size: 18px;
+  font-weight: var(--ep-weight-semibold);
+}
+
+.charger-details-reviews p {
+  max-width: 360px;
+  margin: 0;
+  color: var(--ep-text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (min-width: 720px) {
+  .charger-details-scroll {
+    padding: 20px 24px;
+  }
+
+  .charger-connector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charger-connector-card {
+    min-height: 104px;
+    padding: 12px;
+  }
+
+}
+
+@media (max-width: 359px) {
+  .charger-station-summary {
+    padding-right: 50px;
+    padding-left: 14px;
+  }
+
+  .charger-station-summary__availability {
+    gap: 5px;
+  }
+
+  .charger-station-summary__availability strong {
+    font-size: 10px;
+  }
+
+  .charger-station-summary__dots {
+    gap: 3px;
+  }
+
+  .charger-station-summary__dots > span {
+    width: 7px;
+    height: 7px;
+  }
+
+  .charger-details-action-bar {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .charger-details-action-bar__start {
+    gap: 6px;
+    padding-right: 12px;
+    padding-left: 12px;
+    font-size: 13px;
+  }
+
+  .charger-connector-section__heading {
+    gap: 6px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .charger-connector-section__heading > span:not(.charger-connector-section__type) {
+    font-size: 10px;
+    line-height: 14px;
+    text-align: right;
+  }
+}
+
+@media (min-width: 1024px) {
+  .charger-details-screen {
+    height: 100dvh;
+    min-height: 560px;
+  }
+
+  .charger-details-scroll {
+    padding: 24px clamp(24px, 4vw, 56px);
+  }
+
+  .charger-details-content {
+    gap: 16px;
+  }
+
+  .charger-connector-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .charger-details-action-bar {
+    position: sticky;
+    bottom: 0;
+    justify-content: center;
+    padding-right: clamp(24px, 4vw, 56px);
+    padding-left: clamp(24px, 4vw, 56px);
+  }
+
+  .charger-details-action-bar__summary {
+    width: min(520px, 100%);
+    justify-self: end;
   }
 }

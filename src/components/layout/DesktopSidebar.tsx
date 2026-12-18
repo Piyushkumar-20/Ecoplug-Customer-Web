@@ -43,7 +43,8 @@ function isCurrentPath(pathname: string, href: string) {
   return (
     pathname === href ||
     pathname.startsWith(`${href}/`) ||
-    (href === '/maps' && pathname === '/')
+    (href === '/maps' &&
+      (pathname === '/' || pathname.startsWith('/chargers/')))
   );
 }
 
