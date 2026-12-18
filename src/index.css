@@ -952,27 +952,28 @@
 .ecoplug-google-marker {
   position: relative;
   display: block;
-  width: 38px;
-  height: 40px;
+  width: 56px;
+  height: 56px;
+  overflow: visible;
   cursor: pointer;
-  filter: drop-shadow(0 2px 3px rgb(23 47 92 / 25%));
 }
 
-.ecoplug-google-marker > img {
+.ecoplug-google-marker__pin {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  transition: transform 120ms ease;
 }
 
-.ecoplug-google-marker.is-selected {
-  width: 41.25px;
-  height: 51.1px;
-  overflow: visible;
+.ecoplug-google-marker.is-selected .ecoplug-google-marker__pin {
+  transform: scale(1.06);
+  transform-origin: 50% 86%;
 }
 
 .ecoplug-google-marker__label {
   position: absolute;
-  top: -32px;
+  top: -15px;
   left: 50%;
   max-width: min(180px, calc(100vw - 32px));
   overflow: hidden;
@@ -985,36 +986,6 @@
   text-overflow: ellipsis;
   transform: translateX(-50%);
   white-space: nowrap;
-}
-
-.ecoplug-google-marker__pin,
-.ecoplug-google-marker__pin img {
-  position: absolute;
-  display: block;
-}
-
-.ecoplug-google-marker__pin {
-  inset: 0;
-}
-
-.ecoplug-google-marker__pin-body {
-  inset: 0;
-  width: 41.25px;
-  height: 51.1px;
-}
-
-.ecoplug-google-marker__pin-center {
-  top: 1.125px;
-  left: 7.125px;
-  width: 27px;
-  height: 27px;
-}
-
-.ecoplug-google-marker__pin-bolt {
-  top: 9.75px;
-  left: 15px;
-  width: 10.5px;
-  height: 18.75px;
 }
 
 .ecoplug-map-search {
