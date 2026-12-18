@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, LocateFixed, Minus, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, LocateFixed } from "lucide-react";
 import ConnectorTypeFilter from "@/components/shared/ConnectorTypeFilter";
 import SearchField from "@/components/shared/SearchField";
 import StationCard from "@/components/shared/StationCard";
@@ -317,13 +317,6 @@ export default function ChargingMap() {
     }
   }, [mapReady, selectedStation, visibleStations]);
 
-  const zoomMap = (amount: number) => {
-    const currentZoom = mapRef.current?.getZoom();
-    if (currentZoom !== undefined) {
-      mapRef.current?.setZoom(Math.max(3, Math.min(20, currentZoom + amount)));
-    }
-  };
-
   const recenterMap = () => {
     const map = mapRef.current;
     const locatedStations = visibleStations.filter(hasCoordinates);
@@ -395,26 +388,6 @@ export default function ChargingMap() {
           role="group"
           aria-label="Map controls"
         >
-          <button
-            type="button"
-            className="ecoplug-map-control"
-            aria-label="Zoom in"
-            title="Zoom in"
-            disabled={!mapReady}
-            onClick={() => zoomMap(1)}
-          >
-            <Plus aria-hidden="true" size={20} />
-          </button>
-          <button
-            type="button"
-            className="ecoplug-map-control"
-            aria-label="Zoom out"
-            title="Zoom out"
-            disabled={!mapReady}
-            onClick={() => zoomMap(-1)}
-          >
-            <Minus aria-hidden="true" size={20} />
-          </button>
           <button
             type="button"
             className="ecoplug-map-control"
