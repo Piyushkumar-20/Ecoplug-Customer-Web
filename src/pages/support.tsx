@@ -36,14 +36,7 @@ type SupportScreen =
   | "refund-new"
   | "refund-history";
 
-type FaqCategory = "charging" | "wallet" | "account";
-
-type SupportMessage = {
-  name: string;
-  email: string;
-  mobile: string;
-  message: string;
-};
+type FaqCategory = "wallet" | "account" | "charging";
 
 type RefundDetails = {
   amount: string;
@@ -60,9 +53,9 @@ type RefundErrors = Partial<Record<RefundField, string>>;
 const availableRefundBalance = 0;
 
 const faqCategories: { id: FaqCategory; label: string }[] = [
-  { id: "charging", label: "Charging" },
-  { id: "wallet", label: "Wallet & refunds" },
-  { id: "account", label: "Account & vehicles" },
+  { id: "wallet", label: "Wallet & Payments" },
+  { id: "account", label: "Profile & Accounts" },
+  { id: "charging", label: "Charging Sessions" },
 ];
 
 const faqContent: Record<
@@ -72,62 +65,133 @@ const faqContent: Record<
     questions: { question: string; answer: string }[];
   }
 > = {
-  charging: {
-    title: "Charging",
-    questions: [
-      {
-        question: "How do I find an EcoPlug charging station?",
-        answer:
-          "Open Maps to browse nearby EcoPlug stations. Select a station to review its details and available connector information.",
-      },
-      {
-        question: "How do I choose a compatible connector?",
-        answer:
-          "Check your vehicle's connector type and compare it with the connector details shown for the station before starting a session.",
-      },
-      {
-        question: "Where can I review my charging sessions?",
-        answer:
-          "Open Trips in the app to review your charging-session information.",
-      },
-    ],
-  },
   wallet: {
-    title: "Wallet & refunds",
+    title: "Wallet & Payments",
     questions: [
       {
-        question: "Where can I see my wallet balance and transactions?",
+        question: "How do I add money to my wallet?",
         answer:
-          "Open Wallet to view the balance and the wallet transaction list available in your account.",
+          'Go to the Wallet section, tap "Add Balance", select your payment method, enter the amount, and confirm the transaction.',
       },
       {
-        question: "How do I request a wallet refund?",
+        question: "Why is my transaction pending?",
         answer:
-          "Open Privacy Settings from Support and choose Request a Refund. The form shows any eligible refundable balance, the required bank details, and the applicable fee and processing time.",
+          "Transactions may be pending due to network issues or bank verification. Most transactions complete within 30 minutes. If it takes longer, contact support.",
       },
       {
-        question: "What should I do if I have a question about a payment?",
+        question: "How to check my wallet balance?",
         answer:
-          "Contact the support team using the call or email options on this page and include the relevant transaction details.",
+          "Your wallet balance is displayed on the Wallet screen. You can also see it on your profile page.",
+      },
+      {
+        question: "What are the wallet transaction limits?",
+        answer:
+          "Transaction limits may vary based on your account type and verification status. Please check the app for your current limits or contact support for specific details.",
+      },
+      {
+        question: "How to link my bank account to the wallet?",
+        answer:
+          "Go to Wallet > Payment Methods > Add Bank Account and follow the instructions to securely link your account.",
+      },
+      {
+        question: "How do I request a refund for a failed transaction?",
+        answer:
+          'To request a refund, go to the Wallet section, find the failed transaction in your transaction history, tap on it, and select "Request Refund". Follow the on-screen instructions to complete the process, or visit the Refund section in Help & Support.',
       },
     ],
   },
   account: {
-    title: "Account & vehicles",
+    title: "Profile & Accounts",
     questions: [
       {
-        question: "How can I update my account or vehicle details?",
+        question: "How do I update my profile information?",
         answer:
-          "Open Profile & Settings to manage your personal details and charging preferences. Use My Vehicles to review your saved vehicle information.",
+          "Go to Profile > Edit Profile to update your personal information, including name, email, and phone number.",
       },
       {
-        question: "How can I contact EcoPlug support?",
+        question: "How to change my password?",
         answer:
-          "Use Call Us or Email Us on the Help & Support page. The available contact actions use EcoPlug's published support details.",
+          "Go to Profile > Security > Change Password. You'll need to enter your current password and then set a new one.",
+      },
+      {
+        question: "Can I have multiple vehicles in my profile?",
+        answer:
+          "Yes, you can add multiple vehicles. Go to Profile > My Vehicles > Add Vehicle and enter the required details.",
+      },
+      {
+        question: "How to delete my account?",
+        answer:
+          "Go to Profile > Privacy Settings > Delete Account. Note that this action is permanent and will erase all your data.",
+      },
+      {
+        question: "How is my data protected?",
+        answer:
+          "We use industry-standard encryption to protect your personal and payment information. Read our Privacy Policy for more details.",
+      },
+    ],
+  },
+  charging: {
+    title: "Charging Sessions",
+    questions: [
+      {
+        question: "How do I start a charging session?",
+        answer:
+          "To start a charging session, locate a station on the map, tap on it, and follow the on-screen instructions. You can pay using the app wallet or RFID card.",
+      },
+      {
+        question: "What types of connectors are supported?",
+        answer:
+          "We support Type 2, CCS2, CHAdeMO, and GB/T connectors. The app shows which connectors are available at each station.",
+      },
+      {
+        question: "How can I find the nearest charging station?",
+        answer:
+          "Open the app and use the map view to see all nearby stations. You can filter by connector type, availability, and distance.",
+      },
+      {
+        question: "What should I do if a station is not working?",
+        answer:
+          'Please report non-working stations through the app by selecting the station and using "Report Issue". Include the relevant station details. Our team will address it promptly.',
+      },
+      {
+        question: "How long does a typical charging session take?",
+        answer:
+          "Charging time varies based on your vehicle's battery capacity, current charge level, and the charger's power output. Fast chargers may take 30–90 minutes for significant charging, while slower chargers may take several hours.",
       },
     ],
   },
 };
+
+const legalPages: {
+  title: string;
+  description: string;
+  href: string;
+  icon: typeof Shield;
+  iconClass: string;
+}[] = [
+  {
+    title: "Privacy Policy",
+    description: "Read our privacy policy.",
+    href: "https://www.ecoplug.in/privacy_policy.html",
+    icon: Shield,
+    iconClass:
+      "bg-[var(--ep-primary-soft)] text-[var(--ep-connector-filter-icon)]",
+  },
+  {
+    title: "Terms and Conditions",
+    description: "Read our terms and conditions.",
+    href: "https://www.ecoplug.in/termsandcondition.html",
+    icon: FileText,
+    iconClass: "bg-[var(--ep-warning-soft)] text-[var(--ep-warning)]",
+  },
+  {
+    title: "Refund Policy",
+    description: "Read our refund policy.",
+    href: "https://www.ecoplug.in/return_refund_policy.php",
+    icon: ReceiptText,
+    iconClass: "bg-[var(--ep-success-soft)] text-[var(--ep-success)]",
+  },
+];
 
 const refundPolicyCopy = {
   en: {
@@ -155,27 +219,62 @@ function PageHeading({
   title,
   description,
   onBack,
+  backLabel,
+  inlineBack = false,
 }: {
   title: string;
   description: string;
   onBack?: () => void;
+  backLabel?: string;
+  inlineBack?: boolean;
 }) {
+  const visibleBackLabel = inlineBack ? "" : (backLabel ?? "Help & Support");
+  const backButton = onBack && (
+    <button
+      type="button"
+      onClick={onBack}
+      aria-label={visibleBackLabel || "Go back"}
+      className={
+        inlineBack
+          ? "inline-flex size-8 shrink-0 items-center justify-center rounded-full text-[var(--ep-text-primary)] hover:bg-[var(--ep-bg-surface-secondary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ep-focus-ring)]"
+          : "mb-3 inline-flex min-h-9 items-center gap-2 rounded-lg pr-2 text-[length:var(--ep-text-sm)] font-medium text-[var(--ep-text-secondary)] hover:text-[var(--ep-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--ep-focus-ring)]"
+      }
+    >
+      <ArrowLeft
+        aria-hidden="true"
+        className={inlineBack ? "size-5" : "size-4"}
+      />
+      {visibleBackLabel && <span>{visibleBackLabel}</span>}
+    </button>
+  );
+  const heading = (
+    <h1
+      className="min-w-0 flex-1 text-[length:var(--ep-text-lg)] leading-6 font-semibold text-[var(--ep-text-primary)]"
+    >
+      {title}
+    </h1>
+  );
+
   return (
-    <header className="mb-5">
-      {onBack && (
-        <button
-          type="button"
-          onClick={onBack}
-          className="mb-3 inline-flex min-h-9 items-center gap-2 rounded-lg pr-2 text-[length:var(--ep-text-sm)] font-medium text-[var(--ep-text-secondary)] hover:text-[var(--ep-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--ep-focus-ring)]"
-        >
-          <ArrowLeft aria-hidden="true" className="size-4" />
-          Help & Support
-        </button>
+    <header className={inlineBack ? "mb-3" : "mb-5"}>
+      {inlineBack ? (
+        <div className="mb-1 flex min-w-0 items-center gap-2">
+          {backButton}
+          {heading}
+        </div>
+      ) : (
+        <>
+          {backButton}
+          {heading}
+        </>
       )}
-      <h1 className="text-[length:var(--ep-text-2xl)] leading-[var(--ep-leading-2xl)] font-bold text-[var(--ep-text-primary)]">
-        {title}
-      </h1>
-      <p className="mt-1 text-[length:var(--ep-text-sm)] leading-[var(--ep-leading-sm)] text-[var(--ep-text-secondary)]">
+      <p
+        className={
+          inlineBack
+            ? "mt-1 text-[length:var(--ep-text-xs)] leading-4 text-[var(--ep-text-secondary)]"
+            : "mt-1 text-[length:var(--ep-text-sm)] leading-[var(--ep-leading-sm)] text-[var(--ep-text-secondary)]"
+        }
+      >
         {description}
       </p>
     </header>
@@ -186,19 +285,39 @@ function SectionCard({
   title,
   description,
   children,
+  compact = false,
 }: {
   title: string;
   description?: string;
   children: React.ReactNode;
+  compact?: boolean;
 }) {
   return (
-    <section className="rounded-2xl border border-[var(--ep-border)] bg-[var(--ep-bg-card)] p-4 shadow-[var(--ep-shadow-sm)] sm:p-5">
-      <div className="mb-4">
-        <h2 className="text-[length:var(--ep-text-lg)] leading-[var(--ep-leading-lg)] font-semibold text-[var(--ep-text-primary)]">
+    <section
+      className={
+        compact
+          ? "rounded-xl border border-[var(--ep-border)] bg-[var(--ep-bg-card)] p-3 shadow-[var(--ep-shadow-sm)]"
+          : "rounded-2xl border border-[var(--ep-border)] bg-[var(--ep-bg-card)] p-4 shadow-[var(--ep-shadow-sm)] sm:p-5"
+      }
+    >
+      <div className={compact ? "mb-2" : "mb-4"}>
+        <h2
+          className={
+            compact
+              ? "text-[length:var(--ep-text-sm)] leading-5 font-semibold text-[var(--ep-text-primary)]"
+              : "text-[length:var(--ep-text-lg)] leading-[var(--ep-leading-lg)] font-semibold text-[var(--ep-text-primary)]"
+          }
+        >
           {title}
         </h2>
         {description && (
-          <p className="mt-1 text-[length:var(--ep-text-sm)] leading-[var(--ep-leading-sm)] text-[var(--ep-text-secondary)]">
+          <p
+            className={
+              compact
+                ? "mt-0.5 text-[length:var(--ep-text-xs)] leading-4 text-[var(--ep-text-secondary)]"
+                : "mt-1 text-[length:var(--ep-text-sm)] leading-[var(--ep-leading-sm)] text-[var(--ep-text-secondary)]"
+            }
+          >
             {description}
           </p>
         )}
@@ -265,7 +384,7 @@ function SupportOption({
   onClick?: () => void;
 }) {
   return (
-    <article className="flex min-h-[112px] min-w-0 items-center gap-2 rounded-2xl border border-[var(--ep-border)] bg-[var(--ep-bg-card)] p-2.5 shadow-[var(--ep-shadow-sm)] sm:gap-3 sm:p-3">
+    <article className="flex min-h-[100px] min-w-0 items-center gap-2 rounded-2xl border border-[var(--ep-border)] bg-[var(--ep-bg-card)] p-2 shadow-[var(--ep-shadow-sm)] sm:gap-2.5 sm:p-2.5">
       <span
         className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${iconClass}`}
       >
@@ -349,12 +468,6 @@ function SupportTabs({
 
 function SupportPage() {
   const [screen, setScreen] = useState<SupportScreen>("help");
-  const [message, setMessage] = useState<SupportMessage>({
-    name: "",
-    email: "",
-    mobile: "",
-    message: "",
-  });
   const [refund, setRefund] = useState<RefundDetails>({
     amount: "",
     accountHolder: "",
@@ -369,7 +482,7 @@ function SupportPage() {
   );
   const [refundPolicyAccepted, setRefundPolicyAccepted] = useState(false);
   const [consentError, setConsentError] = useState(false);
-  const [faqCategory, setFaqCategory] = useState<FaqCategory>("charging");
+  const [faqCategory, setFaqCategory] = useState<FaqCategory>("wallet");
   const [deleteConfirmationOpen, setDeleteConfirmationOpen] = useState(false);
 
   const refundAmount = Number(refund.amount);
@@ -439,20 +552,6 @@ function SupportPage() {
     return !error;
   };
 
-  const submitSupportMessage = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.checkValidity()) {
-      toast.warning("Please complete the required fields with valid details.");
-      form.reportValidity();
-      return;
-    }
-
-    toast.info(
-      "Message sending is not connected yet. Your message has not been sent.",
-    );
-  };
-
   const submitRefundRequest = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -475,7 +574,13 @@ function SupportPage() {
   };
 
   return (
-    <main className="bg-[var(--ep-bg-surface-secondary)] px-4 pb-4 pt-5 text-[var(--ep-text-primary)] sm:px-6 sm:pt-6 lg:min-h-screen lg:pb-10">
+    <main
+      className={`bg-[var(--ep-bg-app)] px-4 text-[var(--ep-text-primary)] sm:px-6 ${
+        screen === "privacy"
+          ? "pb-4 pt-4"
+          : "pb-4 pt-5 sm:pt-6 lg:min-h-screen lg:pb-10"
+      }`}
+    >
       <div className="mx-auto w-full max-w-[560px]">
         {screen === "help" && (
           <>
@@ -484,7 +589,7 @@ function SupportPage() {
               description="Choose how you would like to reach our support team."
             />
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <SupportOption
                 icon={Phone}
                 title="Call Us"
@@ -499,7 +604,6 @@ function SupportPage() {
                 icon={MessageCircle}
                 title="WhatsApp Support"
                 meta="Typical response: under 5 minutes"
-                description="Get quick help with charging and account questions."
                 action="Start Chat"
                 href="https://www.ecoplug.in/contact"
                 iconClass="bg-[var(--ep-primary-soft)] text-[var(--ep-connector-filter-icon)]"
@@ -517,81 +621,10 @@ function SupportPage() {
                 icon={CircleHelp}
                 title="Frequently Asked Questions"
                 meta="Self-service help centre"
-                description="Find answers about charging, payments and accounts."
                 action="Browse FAQs"
                 onClick={() => setScreen("faq")}
                 iconClass="bg-[var(--ep-success-soft)] text-[var(--ep-success)]"
               />
-            </div>
-
-            <div className="mt-6">
-              <SectionCard title="Send us a message">
-                <form
-                  className="space-y-3"
-                  onSubmit={submitSupportMessage}
-                  noValidate
-                >
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <Field
-                      id="support-name"
-                      label="Name"
-                      autoComplete="name"
-                      placeholder="Enter your name"
-                      value={message.name}
-                      onChange={(event) =>
-                        setMessage({ ...message, name: event.target.value })
-                      }
-                      required
-                    />
-                    <Field
-                      id="support-email"
-                      label="Email"
-                      type="email"
-                      autoComplete="email"
-                      placeholder="name@example.com"
-                      value={message.email}
-                      onChange={(event) =>
-                        setMessage({ ...message, email: event.target.value })
-                      }
-                      required
-                    />
-                    <Field
-                      id="support-mobile"
-                      label="Phone number"
-                      type="tel"
-                      autoComplete="tel"
-                      placeholder="Enter your mobile number"
-                      value={message.mobile}
-                      onChange={(event) =>
-                        setMessage({ ...message, mobile: event.target.value })
-                      }
-                    />
-                  </div>
-                  <label htmlFor="support-message" className="block">
-                    <span className="mb-1.5 block text-[length:var(--ep-text-sm)] leading-5 font-medium">
-                      Message
-                    </span>
-                    <textarea
-                      id="support-message"
-                      rows={4}
-                      required
-                      maxLength={1000}
-                      placeholder="Write your message"
-                      value={message.message}
-                      onChange={(event) =>
-                        setMessage({ ...message, message: event.target.value })
-                      }
-                      className={`${inputClass} h-auto min-h-28 resize-y py-2.5`}
-                    />
-                  </label>
-                  <Button
-                    type="submit"
-                    className="h-12 w-full rounded-xl bg-[var(--ep-action-primary)] text-[length:var(--ep-text-sm)] font-semibold text-[var(--ep-action-primary-fg)] hover:bg-[var(--ep-action-primary-hover)]"
-                  >
-                    Send Message
-                  </Button>
-                </form>
-              </SectionCard>
             </div>
 
             <button
@@ -666,112 +699,93 @@ function SupportPage() {
             <PageHeading
               title="Your privacy, in your control."
               description="Manage your data, legal information and account actions."
+              onBack={() => setScreen("help")}
+              inlineBack
             />
 
-            <SectionCard title="Legal">
-              <div className="divide-y divide-[var(--ep-border)]">
-                {([
-                  {
-                    title: "Privacy Policy",
-                    description: "Read our privacy policy.",
-                    href: "https://www.ecoplug.in/privacy_policy.html",
-                    icon: Shield,
-                    iconClass:
-                      "bg-[var(--ep-primary-soft)] text-[var(--ep-connector-filter-icon)]",
-                  },
-                  {
-                    title: "Terms and Conditions",
-                    description: "Read our terms and conditions.",
-                    href: "https://www.ecoplug.in/termsandcondition.html",
-                    icon: FileText,
-                    iconClass:
-                      "bg-[var(--ep-warning-soft)] text-[var(--ep-warning)]",
-                  },
-                  {
-                    title: "Refund Policy",
-                    description: "Read our refund policy.",
-                    href: "https://www.ecoplug.in/return_refund_policy.php",
-                    icon: ReceiptText,
-                    iconClass:
-                      "bg-[var(--ep-success-soft)] text-[var(--ep-success)]",
-                  },
-                ] as const).map(({ title, description, href, icon: Icon, iconClass }) => (
-                  <a
-                    key={title}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex min-h-[72px] items-center gap-3 py-3 text-left focus-visible:outline-2 focus-visible:outline-[var(--ep-focus-ring)]"
-                  >
-                    <span
-                      className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${iconClass}`}
-                    >
-                      <Icon aria-hidden="true" className="size-5" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[length:var(--ep-text-sm)] leading-5 font-semibold text-[var(--ep-text-primary)]">
-                        {title}
-                      </span>
-                      <span className="mt-0.5 block text-[length:var(--ep-text-xs)] leading-[var(--ep-leading-xs)] text-[var(--ep-text-secondary)]">
-                        {description}
-                      </span>
-                    </span>
-                    <ChevronRight
-                      aria-hidden="true"
-                      className="size-4 shrink-0 text-[var(--ep-text-secondary)]"
-                    />
-                  </a>
-                ))}
-              </div>
-            </SectionCard>
+            <div className="space-y-2.5">
+              <SectionCard title="Legal" compact>
+                <div className="divide-y divide-[var(--ep-border)]">
+                  {legalPages.map(
+                    ({ title, description, href, icon: Icon, iconClass }) => (
+                      <a
+                        key={href}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex min-h-[72px] w-full items-center gap-3 py-3 text-left no-underline focus-visible:outline-2 focus-visible:outline-[var(--ep-focus-ring)]"
+                      >
+                        <span
+                          className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${iconClass}`}
+                        >
+                          <Icon aria-hidden="true" className="size-5" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[length:var(--ep-text-sm)] leading-5 font-semibold text-[var(--ep-text-primary)]">
+                            {title}
+                          </span>
+                          <span className="mt-0.5 block text-[length:var(--ep-text-xs)] leading-[var(--ep-leading-xs)] text-[var(--ep-text-secondary)]">
+                            {description}
+                          </span>
+                        </span>
+                        <ChevronRight
+                          aria-hidden="true"
+                          className="size-4 shrink-0 text-[var(--ep-text-secondary)]"
+                        />
+                      </a>
+                    ),
+                  )}
+                </div>
+              </SectionCard>
 
-            <SectionCard title="Wallet Refund">
-              <button
-                type="button"
-                onClick={() => openRefundScreen("new")}
-                className="flex w-full items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-[var(--ep-focus-ring)]"
-              >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ep-info-soft)] text-[var(--ep-brand-primary)]">
-                  <WalletCards aria-hidden="true" className="size-5" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[length:var(--ep-text-sm)] leading-5 font-semibold text-[var(--ep-text-primary)]">
-                    Request a Refund
+              <SectionCard title="Wallet & Refund" compact>
+                <button
+                  type="button"
+                  onClick={() => openRefundScreen("new")}
+                  className="flex w-full items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-[var(--ep-focus-ring)]"
+                >
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ep-info-soft)] text-[var(--ep-brand-primary)]">
+                    <WalletCards aria-hidden="true" className="size-5" />
                   </span>
-                  <span className="mt-0.5 block text-[length:var(--ep-text-xs)] leading-[var(--ep-leading-xs)] text-[var(--ep-text-secondary)]">
-                    Transfer your wallet balance to your bank account.
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[length:var(--ep-text-sm)] leading-5 font-semibold text-[var(--ep-text-primary)]">
+                      Request a Refund
+                    </span>
+                    <span className="mt-0.5 block text-[length:var(--ep-text-xs)] leading-[var(--ep-leading-xs)] text-[var(--ep-text-secondary)]">
+                      Transfer your wallet balance to your bank account.
+                    </span>
                   </span>
-                </span>
-                <ChevronRight
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-[var(--ep-text-secondary)]"
-                />
-              </button>
-            </SectionCard>
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-[var(--ep-text-secondary)]"
+                  />
+                </button>
+              </SectionCard>
 
-            <section className="rounded-2xl border border-[var(--ep-border)] bg-[var(--ep-bg-card)] p-4 shadow-[var(--ep-shadow-sm)]">
-              <button
-                type="button"
-                onClick={() => setDeleteConfirmationOpen(true)}
-                className="flex w-full items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-[var(--ep-focus-ring)]"
-              >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ep-error-soft)] text-[var(--ep-error)]">
-                  <Trash2 aria-hidden="true" className="size-5" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[length:var(--ep-text-sm)] leading-5 font-semibold text-[var(--ep-error)]">
-                    Delete Account
+              <section className="rounded-xl border border-[var(--ep-border)] bg-[var(--ep-bg-card)] p-3 shadow-[var(--ep-shadow-sm)]">
+                <button
+                  type="button"
+                  onClick={() => setDeleteConfirmationOpen(true)}
+                  className="flex w-full items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-[var(--ep-focus-ring)]"
+                >
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--ep-error-soft)] text-[var(--ep-error)]">
+                    <Trash2 aria-hidden="true" className="size-5" />
                   </span>
-                  <span className="mt-0.5 block text-[length:var(--ep-text-xs)] leading-[var(--ep-leading-xs)] text-[var(--ep-text-secondary)]">
-                    Permanently delete your account.
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[length:var(--ep-text-sm)] leading-5 font-semibold text-[var(--ep-error)]">
+                      Delete Account
+                    </span>
+                    <span className="mt-0.5 block text-[length:var(--ep-text-xs)] leading-[var(--ep-leading-xs)] text-[var(--ep-text-secondary)]">
+                      Permanently delete your account.
+                    </span>
                   </span>
-                </span>
-                <ChevronRight
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-[var(--ep-text-secondary)]"
-                />
-              </button>
-            </section>
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-[var(--ep-text-secondary)]"
+                  />
+                </button>
+              </section>
+            </div>
           </>
         )}
 
@@ -784,6 +798,8 @@ function SupportPage() {
                   ? "Transfer your available wallet balance to your bank account."
                   : "Review your submitted refund requests and track their status."
               }
+              onBack={() => setScreen("privacy")}
+              inlineBack
             />
             <SupportTabs
               active={screen === "refund-new" ? "new" : "history"}
@@ -829,7 +845,7 @@ function SupportPage() {
                 </div>
 
                 <form
-                  className="space-y-4"
+                  className="space-y-4 pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0"
                   onSubmit={submitRefundRequest}
                   noValidate
                 >
@@ -1060,14 +1076,16 @@ function SupportPage() {
                     </span>
                   </label>
 
-                  <div className="sticky bottom-[calc(var(--ecoplug-bottom-nav-height)+env(safe-area-inset-bottom))] z-20 -mx-4 border-t border-[var(--ep-border)] bg-[var(--ep-bg-card)] px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:mt-4 lg:border-0 lg:bg-transparent lg:p-0">
-                    <Button
-                      type="submit"
-                      disabled={!isRefundFormValid}
-                      className="h-14 w-full rounded-xl bg-[var(--ep-action-primary)] text-[length:var(--ep-text-sm)] font-semibold text-[var(--ep-action-primary-fg)] hover:bg-[var(--ep-action-primary-hover)] disabled:bg-[var(--ep-bg-muted)] disabled:text-[var(--ep-text-disabled)]"
-                    >
-                      Submit refund request
-                    </Button>
+                  <div className="fixed inset-x-0 bottom-[calc(var(--ecoplug-bottom-nav-height)+env(safe-area-inset-bottom))] z-30 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6 lg:static lg:mt-4 lg:p-0">
+                    <div className="mx-auto w-full max-w-[560px]">
+                      <Button
+                        type="submit"
+                        disabled={!isRefundFormValid}
+                        className="h-14 w-full rounded-xl bg-[var(--ep-action-primary)] text-[length:var(--ep-text-sm)] font-semibold text-[var(--ep-action-primary-fg)] transition-colors duration-200 hover:bg-[var(--ep-action-primary-hover)] disabled:bg-[var(--ep-info-soft)] disabled:text-[var(--ep-text-secondary)] disabled:opacity-100"
+                      >
+                        Submit refund request
+                      </Button>
+                    </div>
                   </div>
                 </form>
               </div>
@@ -1137,7 +1155,6 @@ function SupportPage() {
 
       <Toaster
         position="bottom-right"
-        closeButton
         offset={{
           bottom:
             "calc(var(--ecoplug-bottom-nav-height) + env(safe-area-inset-bottom) + 12px)",
