@@ -7,7 +7,7 @@ import Notifications from "@/pages/Notifications";
 import Wallet from "@/pages/Wallet";
 import ProfileSettingsPage from "@/pages/profile&setting";
 import SupportPage from "@/pages/support";
-import SearchPage from "@/pages/SearchPage
+import SearchPage from "@/pages/SearchPage";
 import {
   getNotifications,
   saveNotificationReadState,
