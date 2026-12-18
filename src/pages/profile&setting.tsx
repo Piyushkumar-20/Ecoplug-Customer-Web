@@ -1561,7 +1561,23 @@ function ProfileSettingsPage({
 
   return (
     <div className="min-h-screen bg-[var(--ep-bg-app)] text-[var(--ep-text-primary)]">
-      <main className="mx-auto w-full max-w-[390px] px-4 pb-8 pt-4 sm:px-5">
+      
+<main
+  className="
+    mx-auto
+    w-full
+    max-w-[390px]
+    px-4
+    pb-8
+    pt-4
+    sm:px-5
+    md:max-w-[720px]
+    lg:max-w-[960px]
+    xl:max-w-[1100px]
+    2xl:max-w-[1200px]
+  "
+>
+
         {showProfileHeader && (
           <>
             <PageHeading />
