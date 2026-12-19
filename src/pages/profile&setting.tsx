@@ -1,9 +1,11 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft,
+  Bell,
   Bookmark,
   CarFront,
   Check,
+  CircleHelp,
   ChevronRight,
   CreditCard,
   Edit2,
@@ -33,7 +35,6 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
-import BottomNavigation from "@/components/layout/BottomNavigation";
 
 type SettingsView =
   | "profile"
@@ -76,6 +77,9 @@ type Station = {
 
 interface ProfileSettingsPageProps {
   initialView?: SettingsView;
+  hasUnreadNotifications?: boolean;
+  notificationsOpen?: boolean;
+  onNotificationsClick?: () => void;
 }
 
 const initialVehicles: Vehicle[] = [
@@ -142,15 +146,41 @@ const primaryButtonClass =
 const inputClass =
   "h-10 rounded-lg border-[var(--ep-border)] bg-[var(--ep-bg-surface-secondary)] text-[var(--ep-text-primary)] text-[length:var(--ep-text-sm)] md:text-[length:var(--ep-text-sm)] placeholder:text-[var(--ep-text-muted)]";
 
-function PageHeading() {
+function PageHeading({
+  hasUnreadNotifications = false,
+  notificationsOpen = false,
+  onNotificationsClick,
+}: Pick<
+  ProfileSettingsPageProps,
+  "hasUnreadNotifications" | "notificationsOpen" | "onNotificationsClick"
+>) {
   return (
-    <header className="mb-3">
-      <h1 className="text-[length:var(--ep-text-lg)] font-semibold leading-6 text-[var(--ep-text-primary)]">
-        Profile &amp; Settings
-      </h1>
-      <p className="mt-1 text-[length:var(--ep-text-xs)] leading-4 text-[var(--ep-text-secondary)]">
-        Manage your account and preferences.
-      </p>
+    <header className="mb-3 flex items-start justify-between gap-2">
+      <div>
+        <h1 className="text-[length:var(--ep-text-lg)] font-semibold leading-6 text-[var(--ep-text-primary)]">
+          Profile &amp; Settings
+        </h1>
+        <p className="mt-1 text-[length:var(--ep-text-xs)] leading-4 text-[var(--ep-text-secondary)]">
+          Manage your account and preferences.
+        </p>
+      </div>
+      {onNotificationsClick && (
+        <button
+          type="button"
+          className="ecoplug-header__icon-button ecoplug-profile-notification-action"
+          aria-label={
+            hasUnreadNotifications ? "Notifications, unread" : "Notifications"
+          }
+          aria-haspopup="dialog"
+          aria-expanded={notificationsOpen}
+          onClick={onNotificationsClick}
+        >
+          <Bell aria-hidden="true" size={22} strokeWidth={1.8} />
+          {hasUnreadNotifications && (
+            <span className="ecoplug-header__notification-dot" />
+          )}
+        </button>
+      )}
     </header>
   );
 }
@@ -1006,6 +1036,22 @@ function AccountSettings({
             />
           </button>
         ))}
+        <a
+          href="/support"
+          className="flex min-h-12 w-full items-center gap-3 border-b border-[var(--ep-border)] py-2 text-left last:border-b-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ep-focus-ring)]"
+        >
+          <CircleHelp
+            aria-hidden="true"
+            className="size-5 shrink-0 text-[var(--ep-text-secondary)]"
+          />
+          <span className="flex-1 text-[length:var(--ep-text-sm)] font-medium text-[var(--ep-text-primary)]">
+            Support &amp; Help
+          </span>
+          <ChevronRight
+            aria-hidden="true"
+            className="size-4 text-[var(--ep-text-secondary)]"
+          />
+        </a>
       </div>
     </section>
   );
@@ -1400,6 +1446,9 @@ function SavedPaymentMethods({
 
 function ProfileSettingsPage({
   initialView = "profile",
+  hasUnreadNotifications = false,
+  notificationsOpen = false,
+  onNotificationsClick,
 }: ProfileSettingsPageProps) {
   const [view, setView] = useState<SettingsView>(initialView);
   const [vehicles, setVehicles] = useState<Vehicle[]>(initialVehicles);
@@ -1568,7 +1617,8 @@ function ProfileSettingsPage({
     w-full
     max-w-[390px]
     px-4
-    pb-8
+    pb-24
+    lg:pb-8
     pt-4
     sm:px-5
     md:max-w-[720px]
@@ -1580,7 +1630,11 @@ function ProfileSettingsPage({
 
         {showProfileHeader && (
           <>
-            <PageHeading />
+            <PageHeading
+              hasUnreadNotifications={hasUnreadNotifications}
+              notificationsOpen={notificationsOpen}
+              onNotificationsClick={onNotificationsClick}
+            />
             <SettingsTabs
               active={view === "saved-stations" ? "saved" : "personal"}
               onSelect={openTab}
@@ -1699,7 +1753,6 @@ function ProfileSettingsPage({
           </>
         )}
       </main>
-      <BottomNavigation />
       <VehicleActionSheet
         vehicle={selectedVehicle}
         isDefault={

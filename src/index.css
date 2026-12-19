@@ -271,7 +271,7 @@
   .ecoplug-app-shell--wallet .wallet-page {
     position: fixed;
     z-index: 1;
-    top: 64px;
+    top: 0;
     right: 0;
     bottom: calc(var(--ecoplug-bottom-nav-height) + env(safe-area-inset-bottom));
     left: 0;
@@ -285,14 +285,13 @@
   }
 }
 
-@media (max-width: 480px) {
-  .ecoplug-app-shell--wallet .wallet-page {
-    top: 54px;
-  }
-}
 /* Hide the mobile header on laptop and desktop screens */
 @media (min-width: 1024px) {
   .ecoplug-header {
+    display: none;
+  }
+
+  .ecoplug-header__icon-button.ecoplug-profile-notification-action {
     display: none;
   }
 }
@@ -859,7 +858,7 @@
 }
 
 .ecoplug-map-screen {
-  --ecoplug-map-header-height: 64px;
+  --ecoplug-map-header-height: 0px;
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -1707,12 +1706,6 @@
   background: currentColor;
 }
 
-@media (max-width: 480px) {
-  .ecoplug-map-screen {
-    --ecoplug-map-header-height: 54px;
-  }
-}
-
 @media (max-width: 360px) {
   .ecoplug-station-card__price {
     padding-right: 9px;
@@ -2539,7 +2532,7 @@
 
 .wallet-review-sheet {
   width: min(100%, 560px);
-  max-height: calc(100dvh - 64px);
+  max-height: calc(100dvh - env(safe-area-inset-top) - 16px);
   overflow-y: auto;
   border-radius: 24px 24px 0 0;
   background: var(--ep-bg-card);
@@ -2603,7 +2596,7 @@
   box-sizing: border-box;
   display: flex;
   min-height: calc(
-    100dvh - 54px - var(--ecoplug-bottom-nav-height) -
+    100dvh - var(--ecoplug-bottom-nav-height) -
       env(safe-area-inset-bottom)
   );
   align-items: center;
@@ -2656,7 +2649,7 @@ section.ecoplug-notifications-drawer__panel {
   height: min(
     740px,
     calc(
-      100dvh - 54px - var(--ecoplug-bottom-nav-height) -
+      100dvh - var(--ecoplug-bottom-nav-height) -
         env(safe-area-inset-bottom) - 32px
     )
   );
@@ -2993,7 +2986,7 @@ section.ecoplug-notifications-drawer__panel {
 @media (min-width: 481px) and (max-width: 1023px) {
   .ecoplug-notifications-page {
     min-height: calc(
-      100dvh - 64px - var(--ecoplug-bottom-nav-height) -
+      100dvh - var(--ecoplug-bottom-nav-height) -
         env(safe-area-inset-bottom)
     );
   }
@@ -3002,7 +2995,7 @@ section.ecoplug-notifications-drawer__panel {
     height: min(
       740px,
       calc(
-        100dvh - 64px - var(--ecoplug-bottom-nav-height) -
+        100dvh - var(--ecoplug-bottom-nav-height) -
           env(safe-area-inset-bottom) - 32px
       )
     );
@@ -3416,7 +3409,7 @@ section.ecoplug-notifications-drawer__panel {
   display: flex;
   width: 100%;
   height: calc(
-    100dvh - 64px - var(--ecoplug-bottom-nav-height) -
+    100dvh - var(--ecoplug-bottom-nav-height) -
       env(safe-area-inset-bottom)
   );
   min-height: 360px;
@@ -4109,5 +4102,680 @@ section.ecoplug-notifications-drawer__panel {
   .charger-details-action-bar__summary {
     width: min(520px, 100%);
     justify-self: end;
+  }
+}
+
+.charger-amount-page {
+  --charger-amount-header-height: 0px;
+  display: flex;
+  width: 100%;
+  height: calc(
+    100dvh - var(--charger-amount-header-height) -
+      var(--ecoplug-bottom-nav-height) - env(safe-area-inset-bottom)
+  );
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ep-bg-app);
+  color: var(--ep-text-primary);
+}
+
+.charger-amount-page__scroll {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px clamp(12px, 4vw, 18px) 0;
+  scrollbar-width: thin;
+  box-sizing: border-box;
+}
+
+.charger-amount-page__content {
+  display: flex;
+  width: 100%;
+  max-width: 560px;
+  min-height: 100%;
+  flex-direction: column;
+  margin: 0 auto;
+  padding-bottom: clamp(16px, 5vw, 24px);
+  box-sizing: border-box;
+}
+
+.charger-amount-page__heading {
+  display: flex;
+  min-height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  gap: 2px;
+}
+
+.charger-amount-page__heading a {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: var(--ep-text-primary);
+  text-decoration: none;
+}
+
+.charger-amount-page__heading a:focus-visible {
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: -2px;
+}
+
+.charger-amount-page__heading h1 {
+  min-width: 0;
+  margin: 0;
+  color: var(--ep-text-primary);
+  font-size: clamp(15px, 4.35vw, 17px);
+  font-weight: var(--ep-weight-semibold);
+  line-height: 24px;
+}
+
+.charger-amount-connector {
+  display: flex;
+  min-width: 0;
+  min-height: 62px;
+  align-items: center;
+  gap: clamp(7px, 2.3vw, 9px);
+  border: 1px solid var(--ep-border);
+  border-radius: 12px;
+  background: var(--ep-bg-card);
+  padding: clamp(7px, 2.2vw, 8px) clamp(7px, 2.6vw, 10px);
+  box-sizing: border-box;
+}
+
+.charger-amount-connector__icon {
+  display: inline-flex;
+  width: clamp(36px, 10.8vw, 42px);
+  height: clamp(36px, 10.8vw, 42px);
+  flex: 0 0 clamp(36px, 10.8vw, 42px);
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--ep-info-soft);
+  color: var(--ep-brand-primary);
+}
+
+.charger-amount-connector__icon svg {
+  width: clamp(18px, 5.6vw, 22px);
+  height: clamp(18px, 5.6vw, 22px);
+}
+
+.charger-amount-connector__copy {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.charger-amount-connector__copy strong {
+  color: var(--ep-text-primary);
+  font-size: clamp(12px, 3.35vw, 13px);
+  font-weight: var(--ep-weight-semibold);
+  line-height: 16px;
+}
+
+.charger-amount-connector__copy > span {
+  color: var(--ep-text-secondary);
+  font-size: clamp(9px, 2.65vw, 10px);
+  font-weight: var(--ep-weight-regular);
+  line-height: 12px;
+  overflow-wrap: anywhere;
+}
+
+.charger-amount-connector__status {
+  display: inline-flex;
+  min-height: 24px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  border-radius: 12px;
+  padding: 0 10px;
+  font-size: clamp(9px, 2.6vw, 10px);
+  font-weight: var(--ep-weight-semibold);
+  white-space: nowrap;
+}
+
+.charger-amount-connector__status > span {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.charger-amount-connector__status.is-available {
+  background: var(--ep-status-available-bg);
+  color: var(--ep-status-available-fg);
+}
+
+.charger-amount-connector__status.is-busy {
+  background: var(--ep-status-busy-bg);
+  color: var(--ep-status-busy-fg);
+}
+
+.charger-amount-connector__status.is-unavailable {
+  background: var(--ep-status-offline-bg);
+  color: var(--ep-status-offline-fg);
+}
+
+.charger-amount-mode {
+  display: grid;
+  height: 50px;
+  flex: 0 0 50px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: clamp(10px, 3.6vw, 14px);
+  border-radius: 12px;
+  background: var(--ep-bg-muted);
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.charger-amount-mode button {
+  display: inline-flex;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 2vw, 8px);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ep-text-secondary);
+  font: inherit;
+  font-size: clamp(10px, 3.15vw, 12px);
+  font-weight: var(--ep-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ep-duration-fast) ease,
+    color var(--ep-duration-fast) ease;
+}
+
+.charger-amount-mode button svg {
+  width: clamp(13px, 4.2vw, 16px);
+  height: clamp(13px, 4.2vw, 16px);
+  flex: 0 0 auto;
+}
+
+.charger-amount-mode button.is-active {
+  background: var(--ep-brand-secondary);
+  color: var(--ep-text-primary);
+  font-weight: var(--ep-weight-semibold);
+}
+
+.charger-amount-mode button:focus-visible,
+.charger-amount-presets button:focus-visible {
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: 1px;
+}
+
+.charger-amount-dial-wrap {
+  display: grid;
+  width: 100%;
+  height: clamp(156px, 46vw, 182px);
+  flex: 0 0 clamp(156px, 46vw, 182px);
+  place-items: center;
+  margin-top: clamp(10px, 3.6vw, 14px);
+}
+
+.charger-amount-dial {
+  position: relative;
+  --charger-amount-dial-size: clamp(156px, 46vw, 182px);
+  width: var(--charger-amount-dial-size);
+  height: var(--charger-amount-dial-size);
+  flex: 0 0 var(--charger-amount-dial-size);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.charger-amount-dial:active {
+  cursor: grabbing;
+}
+
+.charger-amount-dial:focus-visible {
+  border-radius: 50%;
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: 4px;
+}
+
+.charger-amount-dial__track,
+.charger-amount-dial__gradient {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.charger-amount-dial__center {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  display: block;
+  width: 80%;
+  height: 80%;
+  pointer-events: none;
+}
+
+.charger-amount-dial__value {
+  position: absolute;
+  top: calc(50% - 9px);
+  left: 50%;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  max-width: 74%;
+  color: var(--ep-text-primary);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.charger-amount-dial__value strong {
+  overflow: hidden;
+  font-size: clamp(30px, 9.2vw, 38px);
+  font-weight: var(--ep-weight-bold);
+  line-height: 46px;
+  text-overflow: ellipsis;
+}
+
+.charger-amount-dial__value > span {
+  font-size: clamp(13px, 4vw, 16px);
+  font-weight: var(--ep-weight-semibold);
+  line-height: 20px;
+}
+
+.charger-amount-dial__caption {
+  position: absolute;
+  top: calc(50% + 20px);
+  left: 50%;
+  color: var(--ep-text-secondary);
+  font-size: clamp(9px, 2.6vw, 10px);
+  font-weight: var(--ep-weight-semibold);
+  line-height: 14px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.charger-amount-dial__marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 12%;
+  height: 12%;
+  transform: translate(-50%, -50%) rotate(var(--charger-amount-dial-angle))
+    translateY(calc(var(--charger-amount-dial-size) / -2));
+  pointer-events: none;
+}
+
+.charger-amount-dial__marker img:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.charger-amount-dial__marker img:last-child {
+  position: absolute;
+  top: 23%;
+  left: 23%;
+  display: block;
+  width: 54%;
+  height: 54%;
+}
+
+.charger-amount-dial.is-amount .charger-amount-dial__value strong {
+  font-size: clamp(22px, 7vw, 29px);
+}
+
+.charger-amount-dial.is-long-value .charger-amount-dial__value strong {
+  font-size: clamp(18px, 5.8vw, 24px);
+}
+
+.charger-amount-dial.is-very-long-value .charger-amount-dial__value strong {
+  font-size: clamp(16px, 5vw, 20px);
+}
+
+.charger-amount-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 2.5vw, 10px);
+  margin-top: clamp(16px, 5vw, 24px);
+}
+
+.charger-amount-presets button {
+  display: inline-flex;
+  min-width: 0;
+  height: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ep-border);
+  border-radius: 12px;
+  background: var(--ep-bg-card);
+  padding: 0 6px;
+  color: var(--ep-text-primary);
+  font: inherit;
+  font-size: clamp(10px, 3.1vw, 12px);
+  font-weight: var(--ep-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.charger-amount-presets button.is-active {
+  border-color: var(--ep-brand-secondary);
+  background: var(--ep-brand-secondary);
+}
+
+.charger-amount-presets button:disabled {
+  color: var(--ep-text-disabled);
+  cursor: not-allowed;
+}
+
+.charger-amount-breakdown {
+  position: relative;
+  display: grid;
+  min-height: 82px;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  margin-top: clamp(16px, 5vw, 24px);
+  border: 1px solid var(--ep-border);
+  border-radius: 12px;
+  background: var(--ep-bg-card);
+  padding: clamp(8px, 2.6vw, 10px) clamp(8px, 3.1vw, 12px);
+  box-sizing: border-box;
+}
+
+.charger-amount-breakdown__item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(6px, 2.6vw, 10px);
+}
+
+.charger-amount-breakdown__item:last-child {
+  padding-left: 12px;
+}
+
+.charger-amount-breakdown__icon {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--ep-primary-soft);
+  color: var(--ep-brand-primary);
+}
+
+.charger-amount-breakdown__item > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.charger-amount-breakdown__item > div > span {
+  color: var(--ep-text-secondary);
+  font-size: clamp(10px, 2.7vw, 11px);
+  font-weight: var(--ep-weight-medium);
+  line-height: 14px;
+  overflow-wrap: anywhere;
+}
+
+.charger-amount-breakdown__item strong {
+  color: var(--ep-text-primary);
+  font-size: clamp(11px, 3.6vw, 14px);
+  font-weight: var(--ep-weight-bold);
+  line-height: 17px;
+  overflow-wrap: anywhere;
+}
+
+.charger-amount-breakdown__item small {
+  color: var(--ep-text-secondary);
+  font-size: clamp(9px, 2.4vw, 10px);
+  font-weight: var(--ep-weight-regular);
+  line-height: 12px;
+  overflow-wrap: anywhere;
+}
+
+.charger-amount-breakdown__divider {
+  width: 1px;
+  height: 58px;
+  background: var(--ep-border);
+}
+
+.charger-amount-wallet {
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  align-items: center;
+  gap: clamp(6px, 2.6vw, 10px);
+  margin-top: 12px;
+  border: 1px solid var(--ep-border);
+  border-radius: 12px;
+  background: var(--ep-bg-card);
+  padding: 6px clamp(8px, 3.1vw, 12px);
+  color: var(--ep-text-primary);
+}
+
+.charger-amount-wallet > svg {
+  flex: 0 0 auto;
+  color: var(--ep-brand-primary);
+}
+
+.charger-amount-wallet > div {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.charger-amount-wallet strong,
+.charger-amount-wallet span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charger-amount-wallet strong {
+  font-size: 12px;
+  font-weight: var(--ep-weight-medium);
+  line-height: 16px;
+}
+
+.charger-amount-wallet span {
+  color: var(--ep-text-secondary);
+  font-size: 11px;
+  font-weight: var(--ep-weight-regular);
+  line-height: 14px;
+}
+
+.charger-amount-wallet a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: 4px;
+  flex: 0 0 auto;
+  color: var(--ep-brand-primary);
+  font-size: 11px;
+  font-weight: var(--ep-weight-semibold);
+  text-decoration: none;
+}
+
+.charger-amount-wallet a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: 2px;
+}
+
+.charger-amount-action {
+  z-index: 1;
+  display: grid;
+  min-height: 67px;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1fr) clamp(144px, 44vw, 168px);
+  align-items: center;
+  gap: clamp(8px, 2.5vw, 12px);
+  border-top: 1px solid var(--ep-border);
+  background: var(--ep-bg-card);
+  padding: 8px clamp(12px, 4vw, 24px) 8px clamp(12px, 4vw, 16px);
+  box-sizing: border-box;
+}
+
+.charger-amount-action__total {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.charger-amount-action__total span {
+  color: var(--ep-text-secondary);
+  font-size: clamp(10px, 2.9vw, 11px);
+  font-weight: var(--ep-weight-medium);
+  line-height: 14px;
+}
+
+.charger-amount-action__total strong {
+  overflow: hidden;
+  color: var(--ep-text-primary);
+  font-size: clamp(18px, 5.6vw, 22px);
+  font-weight: var(--ep-weight-bold);
+  line-height: 26px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.charger-amount-action__start {
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  gap: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ep-action-primary);
+  padding: 0 12px;
+  color: var(--ep-action-primary-fg);
+  font-size: clamp(12px, 3.6vw, 14px);
+  font-weight: var(--ep-weight-semibold);
+}
+
+.charger-amount-action__start:hover:not(:disabled) {
+  background: var(--ep-action-primary-hover);
+}
+
+.charger-amount-action__start:focus-visible {
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: 2px;
+}
+
+.charger-amount-action__message {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ep-text-secondary);
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.charger-amount-page__state {
+  display: flex;
+  max-width: 520px;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto;
+  padding: 24px;
+  color: var(--ep-text-secondary);
+  text-align: center;
+}
+
+.charger-amount-page__state a {
+  color: var(--ep-brand-primary);
+  font-weight: var(--ep-weight-semibold);
+}
+
+@media (min-width: 481px) and (max-width: 1023px) {
+  .charger-amount-action {
+    width: min(calc(100% - 32px), 560px);
+    align-self: center;
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 350px) {
+  .charger-amount-page__scroll {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .charger-amount-connector {
+    gap: 6px;
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+
+  .charger-amount-connector__status {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+
+  .charger-amount-breakdown {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .charger-amount-breakdown__item {
+    gap: 6px;
+  }
+
+  .charger-amount-breakdown__item:last-child {
+    padding-left: 8px;
+  }
+
+  .charger-amount-action {
+    grid-template-columns: minmax(0, 1fr) minmax(140px, 48%);
+    gap: 8px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .charger-amount-page {
+    --charger-amount-header-height: 0px;
+    height: 100dvh;
+  }
+
+  .charger-amount-page__scroll {
+    padding-top: 20px;
+  }
+
+  .charger-amount-page__content {
+    max-width: 600px;
+  }
+
+  .charger-amount-action {
+    width: min(100%, 600px);
+    align-self: center;
+    padding-right: 0;
+    padding-left: 0;
   }
 }
