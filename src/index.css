@@ -4910,7 +4910,7 @@ section.ecoplug-notifications-drawer__panel {
   flex: 1 1 auto;
   margin: 0;
   color: var(--ep-charging-navy);
-  font-size: 18px;
+  font-size: var(--ep-text-lg);
   font-weight: var(--ep-weight-semibold);
   line-height: 24px;
 }
@@ -5695,12 +5695,6 @@ section.ecoplug-notifications-drawer__panel {
   .charging-session-page__scroll {
     padding-right: 12px;
     padding-left: 12px;
-  }
-
-  .charging-session-header h1 {
-    font-size: 16px;
-    line-height: 20px;
-    white-space: nowrap;
   }
 
   .charging-session-hero {
