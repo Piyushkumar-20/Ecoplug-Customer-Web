@@ -1809,6 +1809,19 @@
   padding: 20px 16px 92px;
 }
 
+.wallet-page__content--overview {
+  padding-top: 16px;
+}
+
+.wallet-overview-heading {
+  margin: 0 0 12px;
+}
+
+.wallet-back:focus-visible {
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: 2px;
+}
+
 .wallet-balance-card {
   display: flex;
   align-items: center;
@@ -1835,8 +1848,10 @@
 }
 
 .wallet-balance-card strong {
-  font-size: 30px;
-  line-height: 1.1;
+  font-family: var(--ep-font-sans);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 42px;
 }
 
 .wallet-balance-card div > span {
@@ -1879,11 +1894,10 @@
 
 .wallet-balance-card__icon img {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
   margin: 0;
-  filter: sepia(1) saturate(4) hue-rotate(355deg) brightness(1.08);
 }
 
 .wallet-add-funds {
@@ -1940,6 +1954,13 @@
   background: transparent;
   color: var(--ep-action-primary);
   font-weight: 700;
+}
+
+.wallet-recent .wallet-transaction-list {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .wallet-transaction-list {
@@ -2051,8 +2072,14 @@
 }
 
 .wallet-back {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 6px;
   margin-bottom: 14px;
   padding: 0;
+  font-size: var(--ep-text-sm);
+  cursor: pointer;
 }
 
 .wallet-page-title {
@@ -3050,6 +3077,10 @@ section.ecoplug-notifications-drawer__panel {
   .wallet-page__content {
     width: min(100%, 980px);
     padding-top: 28px;
+  }
+
+  .wallet-page__content--overview {
+    padding-top: 16px;
   }
 
   .wallet-filter-backdrop {

@@ -1,7 +1,9 @@
 
 import { useState } from "react";
 import SearchField from "@/components/shared/SearchField";
+import walletBalanceIcon from "@/assets/wallet-balance-icon.svg";
 import {
+  ArrowLeft,
   Check,
   ChevronLeft,
   ChevronDown,
@@ -9,7 +11,6 @@ import {
   CreditCard,
   Landmark,
   Plus,
-  Wallet as WalletIcon,
   RotateCcw,
   Smartphone,
   X,
@@ -89,6 +90,15 @@ function WalletOverview({
 }) {
   return (
     <>
+      <header className="wallet-overview-heading">
+        <h1 className="text-[length:var(--ep-text-lg)] font-semibold leading-6 text-[var(--ep-text-primary)]">
+          Wallet
+        </h1>
+        <p className="mt-1 text-[length:var(--ep-text-xs)] leading-4 text-[var(--ep-text-secondary)]">
+          Manage your wallet and transactions.
+        </p>
+      </header>
+
       <section className="wallet-balance-card">
         <div>
           <p>Available Balance</p>
@@ -100,7 +110,7 @@ function WalletOverview({
         </div>
 
         <span className="wallet-balance-card__icon">
-          <WalletIcon className="ecoplug-bottom-nav__icon" />
+          <img src={walletBalanceIcon} alt="" aria-hidden="true" />
         </span>
       </section>
 
@@ -116,7 +126,7 @@ function WalletOverview({
 
       <section className="wallet-recent">
         <div className="wallet-section-heading">
-          <h2>Recent transactions</h2>
+          <h2>Recent Transactions</h2>
           <button type="button" onClick={onTransactions}>
             View All
           </button>
@@ -231,6 +241,7 @@ function AddFunds({
         className="wallet-back"
         onClick={onBack}
       >
+        <ArrowLeft aria-hidden="true" size={18} strokeWidth={1.8} />
         Back to Wallet
       </button>
 
@@ -730,7 +741,11 @@ export default function Wallet() {
 
   return (
     <main className="wallet-page">
-      <div className="wallet-page__content">
+      <div
+        className={`wallet-page__content${
+          screen === "wallet" ? " wallet-page__content--overview" : ""
+        }`}
+      >
         {screen === "wallet" && (
           <WalletOverview
             onAddFunds={() => setScreen("addFunds")}
