@@ -48,3 +48,41 @@ export interface ChargingSessionContext {
   tariff: ChargingTariff;
   limits: ChargingLimits;
 }
+
+export interface ChargingSessionMetrics {
+  id: string;
+  stationName: string;
+  location: string;
+  connectorName: string;
+  connectorId: string;
+  connectorType: string;
+  powerKw: number | null;
+  batteryPercent: number;
+  energyDeliveredKwh: number;
+  chargingCost: number;
+  elapsedSeconds: number;
+  co2SavedKg: number;
+}
+
+export interface ActiveChargingSession extends ChargingSessionMetrics {
+  status: "charging";
+}
+
+export interface CompletedChargingSession extends ChargingSessionMetrics {
+  status: "completed";
+  startingBatteryPercent: number;
+  totalPaid: number;
+  paidAt: string;
+  paymentMethod: string;
+  transactionId: string;
+  startedAt: string;
+  endedAt: string;
+  tariffPerKwh: number;
+  energyCost: number;
+  taxAmount: number;
+  receiptUrl?: string | null;
+}
+
+export type ChargingSession =
+  | ActiveChargingSession
+  | CompletedChargingSession;
