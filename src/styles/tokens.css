@@ -128,6 +128,11 @@
   --ep-bottom-nav-height: 4.5rem; /* [F] 72px mobile bottom nav */
   --ep-sidebar-width: 15rem;      /* [F] 240px desktop sidebar */
 
+  /* Responsive layout primitives shared by page and shell styles. */
+  --ep-content-max: 90rem;
+  --ep-page-gutter: clamp(1rem, 3vw, 2rem);
+  --ep-section-gap: clamp(1rem, 2.5vw, 1.5rem);
+
   /* ---------- Radius ---------- */
   --ep-radius-base: 0.75rem;      /* [I] extract exact value from Figma, see docs */
 
@@ -153,6 +158,12 @@
   --ep-z-sheet: 65;
   --ep-z-dialog: 70;
   --ep-z-toast: 80;
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --ep-page-gutter: clamp(2rem, 4vw, 4rem);
+  }
 }
 
 /* ==========================================================================

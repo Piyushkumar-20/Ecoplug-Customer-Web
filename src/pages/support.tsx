@@ -582,7 +582,7 @@ function SupportPage() {
           : "pb-4 pt-5 sm:pt-6 lg:min-h-screen lg:pb-10"
       }`}
     >
-      <div className="mx-auto w-full max-w-[560px]">
+      <div className={`mx-auto w-full ${screen === "help" ? "max-w-[900px]" : "max-w-[720px]"} lg:px-2`}>
         {screen === "help" && (
           <>
             <PageHeading

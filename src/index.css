@@ -120,13 +120,32 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    box-sizing: border-box;
+    }
+  html {
+    min-width: 320px;
+    min-height: 100%;
+    text-size-adjust: 100%;
     }
   body {
     @apply bg-background text-foreground;
     font-family: var(--ep-font-sans);
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
     }
   html {
     @apply font-sans;
+    }
+  img, video, canvas, svg {
+    max-width: 100%;
+    }
+  button, input, select, textarea {
+    font: inherit;
+    }
+  #root, .ecoplug-app-shell, .ecoplug-app-content {
+    min-width: 0;
     }
 }
 /* EcoPlug mobile header styles. */
@@ -495,7 +514,7 @@
   border-radius: 10px;
   padding: 0 12px;
   color: var(--ep-text-secondary);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: var(--ep-weight-medium);
   line-height: 20px;
   text-decoration: none;
@@ -998,6 +1017,8 @@
 .ecoplug-map-search__field {
   width: 100%;
   max-width: none;
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgb(23 43 77 / 12%);
 }
 
 [data-slot="dialog-overlay"].ecoplug-connector-filter__overlay {
@@ -1353,7 +1374,7 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 36px;
-  width: min(350px, calc(100vw - 32px));
+  width: min(420px, calc(100vw - 32px));
   max-height: calc(
     100dvh - var(--ecoplug-map-header-height) -
       var(--ecoplug-bottom-nav-height) - env(safe-area-inset-bottom) - 80px
@@ -1759,14 +1780,14 @@
     top: 24px;
     right: auto;
     left: 24px;
-    width: min(366px, calc(100% - 48px));
+    width: min(440px, calc(100% - 48px));
   }
 
   .ecoplug-map-carousel {
     right: auto;
     bottom: 24px;
     left: 24px;
-    width: min(390px, calc(100% - 48px));
+    width: min(440px, calc(100% - 48px));
   }
 
   .ecoplug-map-carousel-controls {
@@ -3057,7 +3078,7 @@ section.ecoplug-notifications-drawer__panel {
 
 @media (min-width: 768px) {
   .wallet-page__content {
-    width: min(100%, 920px);
+    width: min(100%, 1120px);
   }
 
   .wallet-transactions-tools {
@@ -3075,8 +3096,9 @@ section.ecoplug-notifications-drawer__panel {
 
 @media (min-width: 1024px) {
   .wallet-page__content {
-    width: min(100%, 980px);
-    padding-top: 28px;
+    width: min(100%, 1120px);
+    max-width: 1120px;
+    padding: 28px clamp(24px, 4vw, 56px) 40px;
   }
 
   .wallet-page__content--overview {
@@ -3446,7 +3468,7 @@ section.ecoplug-notifications-drawer__panel {
   min-height: 360px;
   flex-direction: column;
   overflow: hidden;
-  background: var(--ep-bg-muted);
+  background: var(--ep-bg-app);
   color: var(--ep-text-primary);
 }
 
