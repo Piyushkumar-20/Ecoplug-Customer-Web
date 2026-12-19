@@ -15,12 +15,25 @@ import type { NotificationItem } from "@/services/notifications";
 
 const ChargerDetails = lazy(() => import("@/pages/ChargerDetails"));
 const ChargerAmount = lazy(() => import("@/pages/chargerAmount"));
+const ChargingSessionPage = lazy(() => import("@/pages/ChargingSession"));
+const ChargingSessionPreview = import.meta.env.DEV
+  ? lazy(() => import("@/pages/ChargingSessionPreview"))
+  : null;
 
 function App() {
   const currentPath = window.location.pathname;
+  const previewQuery = new URLSearchParams(window.location.search).get(
+    "preview",
+  );
+  const sessionPreview =
+    import.meta.env.DEV &&
+    (previewQuery === "active" || previewQuery === "receipt")
+      ? previewQuery
+      : null;
 
   const chargerDetailsMatch = currentPath.match(/^\/chargers\/([^/]+)\/?$/);
   const isConfigureChargingPage = currentPath === "/configure-charging";
+  const isChargingSessionPage = currentPath === "/charging-session";
   const isNotificationsPage = currentPath === "/notifications";
 
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
@@ -123,6 +136,22 @@ function App() {
       {...notificationsProps}
       onClose={() => window.location.assign("/maps")}
     />
+  ) : isChargingSessionPage ? (
+    <Suspense
+      fallback={
+        <main className="charging-session-page">
+          <div className="charging-session-page__empty" role="status">
+            Loading charging session…
+          </div>
+        </main>
+      }
+    >
+      {sessionPreview && ChargingSessionPreview ? (
+        <ChargingSessionPreview mode={sessionPreview} />
+      ) : (
+        <ChargingSessionPage session={null} />
+      )}
+    </Suspense>
   ) : isConfigureChargingPage ? (
     <Suspense
       fallback={
@@ -171,6 +200,8 @@ function App() {
     <div
       className={`ecoplug-app-shell ecoplug-app-shell--map min-h-screen bg-background text-foreground${
         chargerDetailsMatch ? " ecoplug-app-shell--charger-details" : ""
+      }${
+        isChargingSessionPage ? " ecoplug-app-shell--charging-session" : ""
       }`}
     >
       <DesktopSidebar />
@@ -186,7 +217,7 @@ function App() {
           />
         )}
 
-        <BottomNavigation />
+        {!isChargingSessionPage && <BottomNavigation />}
       </div>
     </div>
   );

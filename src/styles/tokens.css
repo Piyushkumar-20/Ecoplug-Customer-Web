@@ -96,6 +96,28 @@
   --ep-status-stopped-fg: #536273;        /* [F] */
   --ep-status-stopped-border: #e6e9ee;    /* [I] */
 
+  /* Session receipt surfaces, sampled from the approved Figma design. */
+  --ep-receipt-bg: #fffdf9;
+  --ep-receipt-inset: #faf6ee;
+  --ep-receipt-border: #eae4d7;
+  --ep-receipt-mint: #dff2ea;
+  --ep-receipt-text-primary: #0f1f3d;
+  --ep-receipt-text-secondary: #5c6b82;
+
+  /* Charging-session palette sampled from the approved Figma screens. */
+  --ep-charging-canvas: #faf8f3;
+  --ep-charging-border: #e5e7eb;
+  --ep-charging-slate-tint: #e8eff7;
+  --ep-charging-neutral-tint: #edf1f5;
+  --ep-charging-gold-tint: #fbf2dc;
+  --ep-charging-mint-tint: #e3f1ec;
+  --ep-charging-navy: #1b3b6f;
+  --ep-charging-emerald: #1e6f50;
+  --ep-charging-gold: #d9a036;
+  --ep-charging-amber: #92400e;
+  --ep-charging-text-primary: #0f172a;
+  --ep-charging-text-secondary: #64748b;
+
   /* Charts (shadcn --chart-1..5 map to these) */
   --ep-chart-1: var(--ep-brand-primary);
   --ep-chart-2: var(--ep-brand-primary-light);
@@ -235,6 +257,26 @@
   --ep-status-stopped-bg: #292b30;        /* [P] */
   --ep-status-stopped-fg: #c0cad8;        /* [P] */
   --ep-status-stopped-border: #414653;    /* [P] */
+
+  --ep-receipt-bg: var(--ep-bg-card);
+  --ep-receipt-inset: var(--ep-bg-surface-secondary);
+  --ep-receipt-border: var(--ep-border);
+  --ep-receipt-mint: var(--ep-success-soft);
+  --ep-receipt-text-primary: var(--ep-text-primary);
+  --ep-receipt-text-secondary: var(--ep-text-secondary);
+
+  --ep-charging-canvas: var(--ep-bg-app);
+  --ep-charging-border: var(--ep-border);
+  --ep-charging-slate-tint: var(--ep-bg-muted);
+  --ep-charging-neutral-tint: var(--ep-bg-muted);
+  --ep-charging-gold-tint: var(--ep-warning-soft);
+  --ep-charging-mint-tint: var(--ep-success-soft);
+  --ep-charging-navy: var(--ep-text-primary);
+  --ep-charging-emerald: var(--ep-success);
+  --ep-charging-gold: var(--ep-brand-secondary-bright);
+  --ep-charging-amber: var(--ep-warning);
+  --ep-charging-text-primary: var(--ep-text-primary);
+  --ep-charging-text-secondary: var(--ep-text-secondary);
 
   --ep-chart-1: #4da3f5;
   --ep-chart-2: #7cc0fa;
