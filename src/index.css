@@ -120,13 +120,32 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    box-sizing: border-box;
+    }
+  html {
+    min-width: 320px;
+    min-height: 100%;
+    text-size-adjust: 100%;
     }
   body {
     @apply bg-background text-foreground;
     font-family: var(--ep-font-sans);
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
     }
   html {
     @apply font-sans;
+    }
+  img, video, canvas, svg {
+    max-width: 100%;
+    }
+  button, input, select, textarea {
+    font: inherit;
+    }
+  #root, .ecoplug-app-shell, .ecoplug-app-content {
+    min-width: 0;
     }
 }
 /* EcoPlug mobile header styles. */
@@ -495,7 +514,7 @@
   border-radius: 10px;
   padding: 0 12px;
   color: var(--ep-text-secondary);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: var(--ep-weight-medium);
   line-height: 20px;
   text-decoration: none;
@@ -998,6 +1017,8 @@
 .ecoplug-map-search__field {
   width: 100%;
   max-width: none;
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgb(23 43 77 / 12%);
 }
 
 [data-slot="dialog-overlay"].ecoplug-connector-filter__overlay {
@@ -1353,7 +1374,7 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 36px;
-  width: min(350px, calc(100vw - 32px));
+  width: min(420px, calc(100vw - 32px));
   max-height: calc(
     100dvh - var(--ecoplug-map-header-height) -
       var(--ecoplug-bottom-nav-height) - env(safe-area-inset-bottom) - 80px
@@ -1759,14 +1780,14 @@
     top: 24px;
     right: auto;
     left: 24px;
-    width: min(366px, calc(100% - 48px));
+    width: min(440px, calc(100% - 48px));
   }
 
   .ecoplug-map-carousel {
     right: auto;
     bottom: 24px;
     left: 24px;
-    width: min(390px, calc(100% - 48px));
+    width: min(440px, calc(100% - 48px));
   }
 
   .ecoplug-map-carousel-controls {
@@ -1809,6 +1830,19 @@
   padding: 20px 16px 92px;
 }
 
+.wallet-page__content--overview {
+  padding-top: 16px;
+}
+
+.wallet-overview-heading {
+  margin: 0 0 12px;
+}
+
+.wallet-back:focus-visible {
+  outline: 2px solid var(--ep-focus-ring);
+  outline-offset: 2px;
+}
+
 .wallet-balance-card {
   display: flex;
   align-items: center;
@@ -1835,8 +1869,10 @@
 }
 
 .wallet-balance-card strong {
-  font-size: 30px;
-  line-height: 1.1;
+  font-family: var(--ep-font-sans);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 42px;
 }
 
 .wallet-balance-card div > span {
@@ -1879,11 +1915,10 @@
 
 .wallet-balance-card__icon img {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
   margin: 0;
-  filter: sepia(1) saturate(4) hue-rotate(355deg) brightness(1.08);
 }
 
 .wallet-add-funds {
@@ -1940,6 +1975,13 @@
   background: transparent;
   color: var(--ep-action-primary);
   font-weight: 700;
+}
+
+.wallet-recent .wallet-transaction-list {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .wallet-transaction-list {
@@ -2051,8 +2093,14 @@
 }
 
 .wallet-back {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 6px;
   margin-bottom: 14px;
   padding: 0;
+  font-size: var(--ep-text-sm);
+  cursor: pointer;
 }
 
 .wallet-page-title {
@@ -3030,7 +3078,7 @@ section.ecoplug-notifications-drawer__panel {
 
 @media (min-width: 768px) {
   .wallet-page__content {
-    width: min(100%, 920px);
+    width: min(100%, 1120px);
   }
 
   .wallet-transactions-tools {
@@ -3048,8 +3096,13 @@ section.ecoplug-notifications-drawer__panel {
 
 @media (min-width: 1024px) {
   .wallet-page__content {
-    width: min(100%, 980px);
-    padding-top: 28px;
+    width: min(100%, 1120px);
+    max-width: 1120px;
+    padding: 28px clamp(24px, 4vw, 56px) 40px;
+  }
+
+  .wallet-page__content--overview {
+    padding-top: 16px;
   }
 
   .wallet-filter-backdrop {
@@ -3415,7 +3468,7 @@ section.ecoplug-notifications-drawer__panel {
   min-height: 360px;
   flex-direction: column;
   overflow: hidden;
-  background: var(--ep-bg-muted);
+  background: var(--ep-bg-app);
   color: var(--ep-text-primary);
 }
 
