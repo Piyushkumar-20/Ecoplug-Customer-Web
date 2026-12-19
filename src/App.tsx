@@ -1,7 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import BottomNavigation from "@/components/layout/BottomNavigation";
 import DesktopSidebar from "@/components/layout/DesktopSidebar";
-import MobileHeader from "@/components/layout/MobileHeader";
 import ChargingMap from "@/pages/ChargingMap";
 import Notifications from "@/pages/Notifications";
 import Wallet from "@/pages/Wallet";
@@ -15,11 +14,15 @@ import {
 import type { NotificationItem } from "@/services/notifications";
 
 const ChargerDetails = lazy(() => import("@/pages/ChargerDetails"));
+const ChargerAmount = lazy(() => import("@/pages/chargerAmount"));
 
 function App() {
   const currentPath = window.location.pathname;
+
   const chargerDetailsMatch = currentPath.match(/^\/chargers\/([^/]+)\/?$/);
+  const isConfigureChargingPage = currentPath === "/configure-charging";
   const isNotificationsPage = currentPath === "/notifications";
+
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [notificationsLoading, setNotificationsLoading] = useState(true);
   const [notificationsLoadError, setNotificationsLoadError] = useState<
@@ -115,33 +118,50 @@ function App() {
     onRetry: () => void retryLoadingNotifications(),
   };
 
-  const page =
-    isNotificationsPage ? (
-      <Notifications
-        {...notificationsProps}
-        onClose={() => window.location.assign("/maps")}
-      />
-    ) : chargerDetailsMatch ? (
-      <Suspense
-        fallback={
-          <main className="charger-details-screen">
-            <div className="charger-details-state" role="status">
-              Loading charger details…
-            </div>
-          </main>
-        }
-      >
-        <ChargerDetails stationId={decodeURIComponent(chargerDetailsMatch[1])} />
-      </Suspense>
-    ) : currentPath === "/wallet" ? (
-      <Wallet />
-    ) : currentPath === "/support" ? (
-      <SupportPage />
-    ) : ["/account", "/profile", "/settings"].includes(currentPath) ? (
-      <ProfileSettingsPage />
-    ) : (
-      <ChargingMap />
-    );
+  const page = isNotificationsPage ? (
+    <Notifications
+      {...notificationsProps}
+      onClose={() => window.location.assign("/maps")}
+    />
+  ) : isConfigureChargingPage ? (
+    <Suspense
+      fallback={
+        <main className="charger-details-screen">
+          <div className="charger-details-state" role="status">
+            Loading charging configuration…
+          </div>
+        </main>
+      }
+    >
+      <ChargerAmount />
+    </Suspense>
+  ) : chargerDetailsMatch ? (
+    <Suspense
+      fallback={
+        <main className="charger-details-screen">
+          <div className="charger-details-state" role="status">
+            Loading charger details…
+          </div>
+        </main>
+      }
+    >
+      <ChargerDetails stationId={decodeURIComponent(chargerDetailsMatch[1])} />
+    </Suspense>
+  ) : currentPath === "/wallet" ? (
+    <Wallet />
+  ) : currentPath === "/support" ? (
+    <SupportPage />
+  ) : ["/account", "/profile", "/settings"].includes(currentPath) ? (
+    <ProfileSettingsPage
+      hasUnreadNotifications={notifications.some(
+        (notification) => !notification.read,
+      )}
+      notificationsOpen={notificationsOpen}
+      onNotificationsClick={() => setNotificationsOpen(true)}
+    />
+  ) : (
+    <ChargingMap />
+  );
 
   if (currentPath === "/search") {
     return <SearchPage />;
@@ -156,21 +176,6 @@ function App() {
       <DesktopSidebar />
 
       <div className="ecoplug-app-content">
-        <MobileHeader
-          notificationsOpen={notificationsOpen}
-          hasUnreadNotifications={notifications.some(
-            (notification) => !notification.read,
-          )}
-          onNotificationsClick={() => {
-            if (!isNotificationsPage) {
-              setNotificationsOpen(true);
-            }
-          }}
-          onProfileClick={() => {
-            window.location.assign("/account");
-          }}
-        />
-
         {page}
 
         {!isNotificationsPage && notificationsOpen && (

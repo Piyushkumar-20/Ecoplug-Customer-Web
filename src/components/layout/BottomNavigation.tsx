@@ -1,4 +1,4 @@
-import { Headset, Map, Route, Wallet } from "lucide-react";
+import { Map, Route, UserRound, Wallet } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 type NavigationItem = {
@@ -11,7 +11,7 @@ const navigationItems: NavigationItem[] = [
   { label: "Maps", href: "/maps", icon: Map },
   { label: "Wallet", href: "/wallet", icon: Wallet },
   { label: "Trips", href: "/trips", icon: Route },
-  { label: "Support", href: "/support", icon: Headset },
+  { label: "Profile", href: "/account", icon: UserRound },
 ];
 
 export default function BottomNavigation() {
@@ -23,9 +23,15 @@ export default function BottomNavigation() {
         const isActive =
           currentPath === href ||
           currentPath.startsWith(`${href}/`) ||
+          (label === "Profile" &&
+            ["/profile", "/settings"].some(
+              (path) =>
+                currentPath === path || currentPath.startsWith(`${path}/`),
+            )) ||
           (label === "Maps" &&
             (currentPath === "/" ||
               currentPath === "/maps" ||
+              currentPath === "/configure-charging" ||
               currentPath.startsWith("/chargers/")));
 
         return (

@@ -381,11 +381,16 @@ export default function ChargerDetails({ stationId }: ChargerDetailsProps) {
           <Button
             className="charger-details-action-bar__start"
             disabled={!selectedConnector}
-            onClick={() =>
-              setActionMessage(
-                "Live charging isn't connected yet. No charging session was started.",
-              )
-            }
+            onClick={() => {
+              if (!selectedConnector) return;
+              const params = new URLSearchParams({
+                station: stationId,
+                connector: selectedConnector.id,
+              });
+              window.location.assign(
+                `/configure-charging?${params.toString()}`,
+              );
+            }}
           >
             <Zap aria-hidden="true" size={18} />
             Start Charging
